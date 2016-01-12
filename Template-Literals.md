@@ -8,7 +8,7 @@ back-tick (\` \`)를 이용해 템플릿을 생성합니다.
 
 **** 주의!!  작은따옴표가 아닙니다. '' (X) \`\`(O) 
 
-[result]
+[결과]
 ```
 안녕하세요?
 프론트엔드개발팀 박상현입니다.
@@ -21,8 +21,6 @@ var message =
    `안녕하세요?
     ${team}팀 ${name}입니다.`;
 console.log(message);
-//
-
 ```
 
 [es5]
@@ -36,7 +34,28 @@ console.log(message);
 
 #Custom Interpolation
 
-(조금더 살펴보고 보완할게요..........)
+템플릿은 문자 array와 변수 arguments형태로 전달된다.
+
+[es6]
+```
+var firstName = 'julia';
+var lastName = 'park';
+
+function tag(strings, ...values){
+  console.log(strings[0]); //Hello 
+  console.log(strings[2]); //!
+  console.log(values[0]);  //julia
+  console.log(values[1]);  //park
+  
+}
+
+tag `Hello ${firstName} ${lastName}!`;
+```
+
+[es5]
+```
+tag(['Hello ', ' ', '!'], firstName, lastName)
+```
 
 # Raw String Access
 
