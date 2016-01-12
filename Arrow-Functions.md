@@ -175,6 +175,7 @@ array.forEach, array.Map 과 같은 경우
 ### 이벤트 리스너
 ```javascript
 document.querySelector("body").onclick = e => console.log(e.timeStamp);
+```
 
 ### 재귀 함수
 
