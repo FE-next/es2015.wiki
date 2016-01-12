@@ -126,29 +126,29 @@ var setName = name => ({ name });        // Object {name: "입력값"}
 <tr>
 <td>
 <pre>
-  addAll: function addAll(pieces) {
+addAll: function addAll(pieces) {
 
-    var self = this;
+  var self = this;
 
-    _.each(pieces, function (piece) {
-      self.add(piece);
-    });
+  _.each(pieces, function (piece) {
+    self.add(piece);
+  });
 
-  }
+}
 </pre>
 </td>
 <td>
 <pre>
-  addAll: function addAll(pieces) {
-    _.each(pieces, piece => this.add(piece));
-  }
+addAll: function addAll(pieces) {
+  _.each(pieces, piece => this.add(piece));
+}
 </pre>
 
 코드를 더 간결하게 한다면,
 <pre>
-  addAll(pieces) {
-    _.each(pieces, piece => this.add(piece));
-  }
+addAll(pieces) {
+  _.each(pieces, piece => this.add(piece));
+}
 </pre>
 </td>
 </tr>
