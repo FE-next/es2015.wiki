@@ -35,6 +35,7 @@ console.log(message);
 #Custom Interpolation
 
 템플릿은 문자 array와 변수 arguments형태로 전달된다.
+(전달되는 매개변수를 이용해 메소드를 만들면 됨!)
 
 [es6]
 ```
