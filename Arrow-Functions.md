@@ -37,7 +37,7 @@ a -> a > 0  // Java
 
 
 ## ES2015의 Arrow function 은
-ES2015에서 함수 표현식을 위해 도입된 새로운 문법이다.
+ES2015에서 함수 표현식을 위해 도입된 새로운 문법이다.  
 
 <table>
 <tr>
@@ -61,7 +61,12 @@ ES2015에서 함수 표현식을 위해 도입된 새로운 문법이다.
 </table>
 
 ## Arrow function 문법
-### 인자가 하나일 때 : `param => expression`
+### 기본 
+`() => {};`
+
+### 인자가 하나일 때
+`param => expression`
+
 ```javascript
 // ES5
 var count = function(s){ return s.length }
@@ -70,7 +75,9 @@ var count = function(s){ return s.length }
 var count = s => s.length;
 ```
 
-### 인자가 여러개 일 때 : `(param 1, param 2, ... )  => expression`
+### 인자가 여러개 일 때 
+`(param 1, param 2, ... )  => expression`
+
 ```javascript
 // ES5
 var sum = function(num1, num2) {
@@ -82,8 +89,8 @@ var sum = (num1, num2) => { return num1 + num2; }
 ```
 
 ### 더 자세한 문법은 아래 링크를 꼭 참고해 주세요.
-[https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Functions/애로우_펑션](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Functions/%EC%95%A0%EB%A1%9C%EC%9A%B0_%ED%8E%91%EC%85%98)
-
+* [https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Functions/애로우_펑션](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Functions/%EC%95%A0%EB%A1%9C%EC%9A%B0_%ED%8E%91%EC%85%98)
+* http://www.javascriptkit.com/javatutors/javascriptarrowfunctions.shtml
 
 ## 사용 시 주의 사항
 
