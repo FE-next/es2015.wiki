@@ -1,6 +1,6 @@
 # String Interpolation?
 
-back-tick (\` \`)를 이용해 템플릿을 생성합니다.
+back-tick (\` \`)를 이용해 템플릿을 생성합니다.  
 한줄 입력 또는 여러줄 입력이 가능합니다.
  
 - `\n` 대신 'enter'로 입력
