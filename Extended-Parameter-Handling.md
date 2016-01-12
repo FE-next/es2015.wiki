@@ -23,6 +23,7 @@ f(1);  // 50
 
 ## Rest Parameter
 아래의 예제에 정의된 x, y 이외에 파라메터로 넘어오는 나머지 인자들을 하나의 배열로 받을 수 있습니다. <br/>Rest Parameter는 undefind가 될 수 없고, 넘어오지 않을 경우에는 `[]` 빈 배열로 초기화 됩니다.
+
 es6
 ```javascript
 function f(x, y, ...a) {
