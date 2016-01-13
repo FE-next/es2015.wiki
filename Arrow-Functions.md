@@ -39,27 +39,15 @@ a -> a > 0  // Java
 
 ## ES2015의 Arrow function 은
 ES2015에서 함수 표현식을 위해 도입된 새로운 문법이다.  
-
-<table>
-<tr>
-<th> ES5 </th>
-<th> ES6 (ES2015) </th>
-</tr>
-<tr>
-<td>
-<pre>
+```javascript
+// ES5
    var greeting = function(name) {
         return "Hello! " + name;
    }
-</pre>
-</td>
-<td>
-<pre>
-   var greeting = name => "Hi! " + name;
-</pre>
-</td>
-</tr>
-</table>
+
+// ES6
+var greeting = name => "Hi! " + name;
+```
 
 <br><br>
 
@@ -117,15 +105,10 @@ var setName = name => ({ name });        // Object {name: "입력값"}
 
 ### Arrow function 은 자기 고유의 this 값을 가지지 않아요.
 * 화살표 함수 안의 this 는 화살표 함수를 감싸는 외부 스코프에서 계승 받음.
-`var that = this;` 와 같은 꼼수를 더 이상 쓰지 않아도 된다!
-<table>
-<tr>
-<th> function </th>
-<th> arrow function </th>
-</tr>
-<tr>
-<td>
-<pre>
+`var self = this;` 와 같은 꼼수를 더 이상 쓰지 않아도 된다!
+
+```javascript
+// ES5
 addAll: function addAll(pieces) {
 
   var self = this;
@@ -135,28 +118,17 @@ addAll: function addAll(pieces) {
   });
 
 }
-</pre>
-</td>
-<td>
-<pre>
-addAll: function addAll(pieces) {
-  _.each(pieces, piece => this.add(piece));
-}
-</pre>
 
-코드를 더 간결하게 한다면,
-<pre>
+// ES6
 addAll(pieces) {
   _.each(pieces, piece => this.add(piece));
 }
-</pre>
-</td>
-</tr>
-</table>
-
+```
 
 ### Arrow function 은 arguments 객체가 전달되지 않아요.
 ES2015를 쓴다면 arguments 객체보다 레스트(rest) 파라메터나 디폴트 파라메터를 더 좋아할 거라고...
+* https://github.com/FE-next/es2015/wiki/Extended-Parameter-Handling/
+* http://hacks.mozilla.or.kr/2015/08/es6-in-depth-rest-parameters-and-defaults/
 
 <br><br>
 
@@ -170,7 +142,7 @@ e.g) https://github.com/facebook/immutable-js/blob/master/src/List.js
 e.g) http://derpturkey.com/simplify-promise-chains-with-arrow-functions/
 
 ### Array 사용할 때
-array.forEach, array.Map 과 같은 경우
+array.forEach, array.Map 등...
 
 ### 이벤트 리스너
 ```javascript
