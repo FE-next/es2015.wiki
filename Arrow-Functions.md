@@ -135,7 +135,7 @@ ES2015를 쓴다면 arguments 객체보다 레스트(rest) 파라메터나 디�
 ## 언제 사용할까요?
 
 ### 함수형 라이브러리들과 사용하면 좋아요.
-*[Underscore.js](http://underscorejs.org/), [Immutable](https://facebook.github.io/immutable-js/) 와 같은 라이브러리와 사용하면 아름답게 동작한대요.
+[Underscore.js](http://underscorejs.org/), [Immutable](https://facebook.github.io/immutable-js/) 와 같은 라이브러리와 사용하면 아름답게 동작한대요.
 e.g) https://github.com/facebook/immutable-js/blob/master/src/List.js
 
 ### Promise 사용 시 쓰면 코드가 간결해져요.
