@@ -5,4 +5,4 @@
 - [Extended Parameter Handling](https://github.com/FE-next/es2015/wiki/Extended-Parameter-Handling)
 - [Template Literals](https://github.com/FE-next/es2015/wiki/Template-Literals)
 - [Extended Literals](https://github.com/FE-next/es2015/wiki/Extended-Literals)
-- [Enhanced Object Properties]()
+- [Enhanced Object Properties](https://github.com/FE-next/es2015/wiki/Enhanced-Object-Properties)
