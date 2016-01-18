@@ -1,5 +1,7 @@
+이번 주제는 증가된 객체 프로퍼티 선언 방식입니다.
+
 ##Property Shorthand
-객체 리터럴을 짧은 표기법을 이용하여 정의할 수 있습니다.
+객체 프로퍼티를 짧은 표기법을 이용하여 정의할 수 있습니다.
 
 es6
 ```javascript
@@ -65,3 +67,41 @@ console.log(config); // { size: 12, mobileSize: 4 }
 ```
 
 ##Method Properties
+객체의 메소드를 짧은 표기법을 이용하여 작성할 수 있습니다.
+
+es6
+```javascript
+var obj = {
+    foo (a, b) {
+    },
+    bar (x, y) {
+    },
+    *quux (x, y) {
+    }
+}
+```
+
+es5
+```javascript
+var obj = {
+  foo: function (a, b) {
+  },
+  bar: function (x, y) {
+  },
+  //  quux: no equivalent in ES5
+};
+```
+
+`*quuz (x, y) {}` 는 generator function을 만드는 문법인데, 다음 주제에서 다뤄지므로 패스하도록 하겠습니다.
+generator function은 new 연산자를 사용할 수 없다는 것이 특징입니다.
+
+es6
+```javascript
+var obj = { 
+  test() {},
+  * g() {} 
+};
+
+console.log(new obj.test().constructor);   // function test() {}
+console.log(new obj.g().constructor);      // function u() {}  ?????
+```
