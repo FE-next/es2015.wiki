@@ -46,7 +46,12 @@ bable에서는 _defineProperty 메소드를 이용하여 객체를 변환 해주
 ```javascript
 function _defineProperty(obj, key, value) { 
   if (key in obj) { 
-    Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); 
+    Object.defineProperty(obj, key, { 
+      value: value, 
+      enumerable: true, 
+      configurable: true, 
+      writable: true 
+    }); 
   } else { 
     obj[key] = value; 
   } 	
