@@ -32,6 +32,7 @@ var obj = {
 function foo() {
   return 'Test';
 }
+
 ```
 
 es5
@@ -40,4 +41,25 @@ var obj = {
   foo: 'bar',
   propertyTest: 42
 }
+```
+
+여러가지 방법으로 응용할 수 있습니다.
+```javascript
+var i = 0;
+var a = {
+  ['foo' + ++i]: i,
+  ['foo' + ++i]: i,
+  ['foo' + ++i]: i,
+};
+
+console.log(a);   // { 'foo1': 1,'foo2': 2,'foo3': 3 }
+
+
+var param = 'size';
+var config = {
+  [param]: 12,
+  ["mobile" + param.charAt(0).toUpperCase() + param.slice(1)]: 4
+};
+
+console.log(config); // { size: 12, mobileSize: 4 }
 ```
