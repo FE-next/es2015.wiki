@@ -26,11 +26,11 @@ es6
 ```javascript
 var obj = {
   foo: 'bar',
-  ['prop' + foo()]: 42
+  ['property' + foo()]: 42
 }
 
 function foo() {
-  return 'test';
+  return 'Test';
 }
 ```
 
@@ -38,6 +38,6 @@ es5
 ```javascript
 var obj = {
   foo: 'bar',
-  proptest: 42
+  propertyTest: 42
 }
 ```
