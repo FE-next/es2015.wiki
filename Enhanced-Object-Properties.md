@@ -86,3 +86,5 @@ var config = {
 
 console.log(config); // { size: 12, mobileSize: 4 }
 ```
+
+##Method Properties
