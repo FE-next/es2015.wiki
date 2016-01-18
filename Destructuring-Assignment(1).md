@@ -1,6 +1,6 @@
 # 수정중!!!
 
-# Destructuring Assignment (디스트럭처링 할당)
+# Destructuring Assignment(디스트럭처링 할당)
 >  참고) http://hacks.mozilla.or.kr/2015/09/es6-in-depth-destructuring/
 
 디스트럭처링은 어떠한 구조를 파괴한다는 의미를 가지고 있다.
@@ -10,7 +10,7 @@
 구체적인 예로 배열의 요소나 객체의 속성을 배열 리터럴(literal)이나 객체 리터럴과 비슷한 문법을 이용해서 아주 간결하게 변수에 할당할 수 있다.
 
 
-## Array Matching (배열 매칭)
+## Array Matching
 > 배열을 디스트럭쳐링하면, 각 요소를 직관적이고 유연하게 변수에 할당할 수 있다.
 
 * 아래 예제와 같이 자유롭게 할당하고, 직관적으로 배열의 값을 변경 할 수 있다.
@@ -61,8 +61,8 @@ console.log(missing);
 // undefined
 ```
 
-## Object Matching, Shorthand Notation(객체 매칭, 간단 표기법)
-> 객체를 디스트럭쳐링하면 각 속성값을 직관적이고 유연하게 변수에 할당할 수 있다.
+## Object Matching, Shorthand Notation
+> 객체를 디스트럭쳐링하면 각 속성값을 직관적이고 유연하게 변수에 할당할 수 있다. 약식 표기법과 깊은 표기법에 대해 알아보자.
 
 * 객체를 디스트럭처링하면 변수에 객체의 속성값을 할당할 수 있다. 할당할 속성을 지정하고 그 속성값을 할당할 변수를 지정한다.
 ```javascript
@@ -78,7 +78,7 @@ console.log(nameB);
 // "Flexo"
 ```
 
-* 속성의 이름과 변수의 이름이 같을 경우, 약식 문법을 사용할 수 있다.
+* 속성의 이름과 변수의 이름이 같을 경우, 약식 문법(간단 표기법)을 사용할 수 있다.
 다음과 같이 해당 객체의 속성을 같은 이름을 가진 변수로 할당받을 수 있다.
 ```javascript
 /////////////////////////
@@ -101,7 +101,7 @@ var rhs = tmp.rhs;
 
 ```
 
-## Object Matching, Deep Matching(객체 매칭, 깊은 매칭)
+## Object Matching, Deep Matching
 *  중첩 객체의 경우 다음과 같이 사용할 수 있다.
 
 ```javascript
