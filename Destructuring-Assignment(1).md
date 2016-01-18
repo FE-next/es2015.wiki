@@ -45,13 +45,16 @@ var third = someArray[2];
 
 ** Rest Parameters[https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Functions/rest_parameters]
 
-> The rest parameter syntax allows us to represent an indefinite number of arguments as an array.
-> 레스트 파라미터(나머지 매개변수 구문)는 배열의 인수를 무제한 표현할 수 있게 한다.
+*** The rest parameter syntax allows us to represent an indefinite number of arguments as an array.
+
+*** 레스트 파라미터(나머지 매개변수 구문)는 배열의 인수를 무제한 표현할 수 있게 한다.
+
 
 ** Spread operator[https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Operators/Spread_operator]
 
-> The spread operator allows an expression to be expanded in places where multiple arguments (for function calls) or multiple elements (for array literals) are expected.
-> 스프레드 어퍼레이터(확산 연산자)는 여러 개의 매개변수(함수 호출시), 혹은 여러 개의 요소들(배열 리터럴 사용시) 이 예상될 때 확장할 수 있다.
+*** The spread operator allows an expression to be expanded in places where multiple arguments (for function calls) or multiple elements (for array literals) are expected.
+
+*** 스프레드 어퍼레이터(확산 연산자)는 여러 개의 매개변수(함수 호출시), 혹은 여러 개의 요소들(배열 리터럴 사용시) 이 예상될 때 확장할 수 있다.
 
 ```javascript
 // ES6
