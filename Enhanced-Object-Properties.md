@@ -42,7 +42,17 @@ var obj = {
   propertyTest: 42
 }
 ```
-
+bable에서는 _defineProperty 메소드를 이용하여 객체를 변환 해주고 있습니다.
+```javascript
+function _defineProperty(obj, key, value) { 
+  if (key in obj) { 
+    Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); 
+  } else { 
+    obj[key] = value; 
+  } 	
+  return obj; 
+}
+```
 여러가지 방법으로 응용할 수 있습니다.
 ```javascript
 var i = 0;
