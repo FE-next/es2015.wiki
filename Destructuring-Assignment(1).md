@@ -1,4 +1,4 @@
-# 수정중!!!!!!!!!!!!!!!!!!!!!!!!
+# 수정중!!!
 
 # Destructuring Assignment (디스트럭처링 할당)
 >  참고) http://hacks.mozilla.or.kr/2015/09/es6-in-depth-destructuring/
