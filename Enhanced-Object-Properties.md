@@ -53,7 +53,7 @@ function _defineProperty(obj, key, value) {
   return obj; 
 }
 ```
-여러가지 방법으로 응용할 수 있습니다.
+동적으로 변수를 생성하는 방식은 여러가지 방법으로 응용할 수 있습니다.
 ```javascript
 var i = 0;
 var a = {
