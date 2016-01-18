@@ -57,6 +57,14 @@ function _defineProperty(obj, key, value) {
   } 	
   return obj; 
 }
+
+var obj = _defineProperty({
+  foo: 'bar'
+}, 'property' + foo(), 42);
+
+function foo() {
+  return 'Test';
+}
 ```
 동적으로 변수를 생성하는 방식은 여러가지 방법으로 응용할 수 있습니다.
 ```javascript
