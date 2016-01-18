@@ -1,6 +1,6 @@
 # 수정중!!!
 
-# Destructuring Assignment\n\n(디스트럭처링 할당)
+# Destructuring Assignment 디스트럭처링 할당
 >  참고) http://hacks.mozilla.or.kr/2015/09/es6-in-depth-destructuring/
 
 디스트럭처링은 어떠한 구조를 파괴한다는 의미를 가지고 있다.
