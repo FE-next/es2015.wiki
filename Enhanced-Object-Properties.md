@@ -42,30 +42,7 @@ var obj = {
   propertyTest: 42
 }
 ```
-bable에서는 내부적으로 선언한 _defineProperty 메소드를 이용하여 객체를 변환 해주고 있습니다.
-```javascript
-function _defineProperty(obj, key, value) { 
-  if (key in obj) { 
-    Object.defineProperty(obj, key, { 
-      value: value, 
-      enumerable: true, 
-      configurable: true, 
-      writable: true 
-    }); 
-  } else { 
-    obj[key] = value; 
-  } 	
-  return obj; 
-}
 
-var obj = _defineProperty({
-  foo: 'bar'
-}, 'property' + foo(), 42);
-
-function foo() {
-  return 'Test';
-}
-```
 동적으로 변수를 생성하는 방식은 여러가지 방법으로 응용할 수 있습니다.
 ```javascript
 var i = 0;
