@@ -6,3 +6,4 @@
 - [Template Literals](https://github.com/FE-next/es2015/wiki/Template-Literals)
 - [Extended Literals](https://github.com/FE-next/es2015/wiki/Extended-Literals)
 - [Enhanced Object Properties](https://github.com/FE-next/es2015/wiki/Enhanced-Object-Properties)
+- [Destructuring-Assignment(1)](https://github.com/FE-next/es2015/wiki/Destructuring-Assignment(1))
