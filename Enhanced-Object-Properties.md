@@ -1,1 +1,43 @@
-1
+##Property Shorthand
+객체 리터럴을 짧은 표기법을 이용하여 정의할 수 있습니다.
+
+es6
+```javascript
+var a = 'foo',
+    b = 42,
+    c = {};
+
+var obj = {a, b, c};
+```
+
+es5
+```javascript
+var a = 'foo',
+    b = 42,
+    c = {};
+
+var obj = {a : a, b: b, c: c};
+```
+
+##Computed Property Names
+`[]` 대괄호를 이용하여 객체의 프로퍼티 네임을 동적으로 생성할 수 있습니다.  
+
+es6
+```javascript
+var obj = {
+  foo: 'bar',
+  ['prop' + foo()]: 42
+}
+
+function foo() {
+  return 'test';
+}
+```
+
+es5
+```javascript
+var obj = {
+  foo: 'bar',
+  proptest: 42
+}
+```
