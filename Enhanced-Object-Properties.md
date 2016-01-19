@@ -1,7 +1,18 @@
 이번 주제는 증가된 객체 프로퍼티 선언 방식입니다.
 
 ##Property Shorthand
-객체 프로퍼티를 짧은 표기법을 이용하여 정의할 수 있습니다.
+종종 변수를 이용하여 객체를 정의하는 경우가 있습니다.
+
+es5
+```javascript
+var a = 'foo',
+    b = 42,
+    c = {};
+
+var obj = {a : a, b: b, c: c};
+```
+
+아래의 예제와 같이 es6 문법을 이용하여 짧게 정의할 수있습니다.
 
 es6
 ```javascript
@@ -12,14 +23,7 @@ var a = 'foo',
 var obj = {a, b, c};
 ```
 
-es5
-```javascript
-var a = 'foo',
-    b = 42,
-    c = {};
 
-var obj = {a : a, b: b, c: c};
-```
 
 ##Computed Property Names
 `[]` 대괄호를 이용하여 객체의 프로퍼티 네임을 동적으로 생성할 수 있습니다.  
@@ -72,12 +76,12 @@ console.log(config); // { size: 12, mobileSize: 4 }
 es6
 ```javascript
 var obj = {
-    foo (a, b) {
-    },
-    bar (x, y) {
-    },
-    *quux (x, y) {
-    }
+  foo (a, b) {},
+  bar (x, y) {},
+  property([parameters]) {},   // Destructuring Assignment - Parameter Context Matching
+  get property() {},           // Classes - getter, setter
+  set property(value) {},      // Classes - getter, setter
+  *quux (x, y) {}              // Generators - Generator Function
 }
 ```
 
@@ -88,7 +92,7 @@ var obj = {
   },
   bar: function (x, y) {
   },
-  //  quux: no equivalent in ES5
+  ....
 };
 ```
 
