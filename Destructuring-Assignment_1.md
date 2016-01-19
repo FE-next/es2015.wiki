@@ -78,11 +78,25 @@ console.log(missing);
 
 * 객체를 디스트럭처링하면 변수에 객체의 속성값을 할당할 수 있다. 할당할 속성을 지정하고 그 속성값을 할당할 변수를 지정한다.
 ```javascript
+//  ES6
 var robotA = { name: "Bender" };
 var robotB = { name: "Flexo" };
 
 var { name: nameA } = robotA;
 var { name: nameB } = robotB;
+
+console.log(nameA);
+// "Bender"
+console.log(nameB);
+// "Flexo"
+
+
+// ES5
+var robotA = { name: "Bender" };
+var robotB = { name: "Flexo" };
+
+var nameA = robotA.name;
+var nameB = robotB.name;
 
 console.log(nameA);
 // "Bender"
