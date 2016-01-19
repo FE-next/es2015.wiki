@@ -1,15 +1,16 @@
 
 # Destructuring Assignment 디스트럭처링 할당
->  참고) http://hacks.mozilla.or.kr/2015/09/es6-in-depth-destructuring/
+>  참고) https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
 
-structuring assignment 문법은 object, array에서 변수를 할당하여 직접 데이타를 가져올 수 있도록 한다.
-
+structuring assignment 문법은 `object, array`에서 변수를 할당하여 직접 데이타를 가져올 수 있도록 한다.
 
 ## Parameter Context Matching
 > 함수에서 각각의 파라미터로 유연하게 접근할 수 있다.
 
-1. 배열
+1. 배열  
+
 * 인덱스 접근 대신 각 변수를 할당하여 직접 접근이 가능하다.
+
 ```javascript
 // ES6
 function f ([ name, val ]) {
@@ -30,9 +31,11 @@ f([ "bar", 42 ]);
 bar 42
 ```
 
-2. 객체
+2. 객체  
+
 * key값과 value값에 변수명을 할당하여 변수명으로 직접 접근이 가능하다.
 * 주의) key값으로 접근하는 경우 전달받는 key값과 동일해야 한다.
+
 ```javascript
 // ES6
 function g ({ name: n, val: v }) {
