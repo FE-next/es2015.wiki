@@ -95,8 +95,11 @@ var obj = {
   ....
 };
 ```
+`property([parameters]) {}` 는 Parameter Context Matching,  
+`get property() {}`, `set property(value) {}` 는 Class의 getter, setter,  
+`*quuz (x, y) {}` 는 generator function을 만드는 문법인데,  
+다음 주제에서 다뤄지므로 패스하도록 하겠습니다.  
 
-`*quuz (x, y) {}` 는 generator function을 만드는 문법인데, 다음 주제에서 다뤄지므로 패스하도록 하겠습니다.  
 generator function은 new 연산자를 사용할 수 없다는 것이 특징입니다.
 
 es6
