@@ -51,9 +51,9 @@ require.js (AMD 명세로 구현, commonJS  포맷도 지원)
 
 
 ## ES6의 Module 문법
-  [안내] 정리 참고 링크
-    https://hacks.mozilla.org/2015/08/es6-in-depth-modules/ 
-    http://es6-features.org/#ValueExportImport
+> [안내] 정리 참고 링크 
+>   https://hacks.mozilla.org/2015/08/es6-in-depth-modules/   
+> http://es6-features.org/#ValueExportImport  
 
 ES6의 export/import 는 전역 변수 오염없이 모듈을 선언하고 사용할 수 있도록 지원한다.
 
