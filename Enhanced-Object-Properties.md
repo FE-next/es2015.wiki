@@ -92,7 +92,7 @@ var obj = {
 };
 ```
 
-`*quuz (x, y) {}` 는 generator function을 만드는 문법인데, 다음 주제에서 다뤄지므로 패스하도록 하겠습니다.
+`*quuz (x, y) {}` 는 generator function을 만드는 문법인데, 다음 주제에서 다뤄지므로 패스하도록 하겠습니다.  
 generator function은 new 연산자를 사용할 수 없다는 것이 특징입니다.
 
 es6
@@ -104,4 +104,39 @@ var obj = {
 
 console.log(new obj.test().constructor);   // function test() {}
 console.log(new obj.g().constructor);      // function u() {}  ?????
+```
+
+
+##babel에선 어떻게 변환 시켜줄까요?
+증감연산자를 이용하여 프로퍼티를 생성하는 코드에 대해서 babel로 변환해 보았습니다.
+
+```javascript
+'use strict';
+
+var _a;
+
+function _defineProperty(obj, key, value) { 
+  if (key in obj) { 
+    Object.defineProperty(obj, key, { 
+      value: value, 
+      enumerable: true, 
+      configurable: true, 
+      writable: true 
+    }); 
+  
+  } else { 
+    obj[key] = value; 
+  } 
+
+  return obj; 
+}
+
+var i = 0;
+var a = (_a = {}, 
+         _defineProperty(_a, 'foo' + ++i, i), 
+         _defineProperty(_a, 'foo' + ++i, i), 
+         _defineProperty(_a, 'foo' + ++i, i), 
+         _a);
+
+console.log(a); // { 'foo1': 1,'foo2': 2,'foo3': 3 }
 ```
