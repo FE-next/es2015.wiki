@@ -15,8 +15,6 @@
 * 아래 예제와 같이 자유롭게 할당하고, 직관적으로 배열의 값을 변경 할 수 있다.
 
 ```javascript
-////////////////// 
-
 // ES6
 var list = [ 1, 2, 3 ];
 var [ a, , b ] = list; // list배열의 값이 차례대로 a, b에 할당(일부 요소를 건너뛸 수도 있음)
@@ -26,9 +24,9 @@ var [ a, , b ] = list; // list배열의 값이 차례대로 a, b에 할당(일�
 var list = [ 1, 2, 3 ];
 var a = list[0], b = list[2];
 var tmp = a; a = b; b = tmp;
+```
 
-
-///////////////////
+```javascript
 // ES6
 var [first, second, third] = someArray;
 
@@ -107,15 +105,16 @@ console.log(nameB);
 * 속성의 이름과 변수의 이름이 같을 경우, 약식 문법(간단 표기법)을 사용할 수 있다.
 다음과 같이 해당 객체의 속성을 같은 이름을 가진 변수로 할당받을 수 있다.
 ```javascript
-/////////////////////////
+
 // ES6
 var { foo, bar } = { foo: "lorem", bar: "ipsum" };
 console.log(foo);
 // "lorem"
 console.log(bar);
 // "ipsum"
+```
 
-//////////////////////////
+```javascript
 // ES6
 var { op, lhs, rhs } = getASTNode();
 
