@@ -193,3 +193,27 @@ console.log(missing);
 { blowUp } = { blowUp: 10 };
 // Syntax error
 ```
+
+
+## 실무활용 예제
+json구조의 depth가 깊을 때 각 값에 변수명을 할당하여 직접 접근가능하다.
+
+```javascript
+/*
+this._result = {
+   list: {title: "Destructuring Assignment", content: "...", ...},
+   page: {number: 1, total: 10}
+}
+*/
+
+//ES6
+var {list, page: {total}} = this._result ;
+console.log(list, total)
+
+//ES5
+var list = this._result.list;
+var total = this._result.page.total;
+
+//output
+//{...} 10
+```
