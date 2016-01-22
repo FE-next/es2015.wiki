@@ -5,8 +5,10 @@
   
 > 안내 
 > 페이지를 정리하고 보니 ES6 의 Module 의 문법에 대한 내용이라기 보다, ES6 에  Module 문법이 추가된 배경을 이해하는 문서에 더 가깝습니다.
+    
+<br>
   
- 
+
 ## 모듈이란?  
 ### (참고) AMD, CommonJS 이해하기  
 Node.js를 다뤄 보셨거나 CommonJS, AMD 개념을 잘 알고 있다면 ES6 에서도 지원하는구나 하고 넘어가겠지만 (저처럼) 잘 모르시는 분들은 아래 글들을 읽어 두면 ES6의 Modules 명세의 이해가 더 잘 될 거에요.      
@@ -14,7 +16,7 @@ Node.js를 다뤄 보셨거나 CommonJS, AMD 개념을 잘 알고 있다면 ES6 
      http://d2.naver.com/helloworld/12864  
   2. **RequireJS - AMD의 이해와 개발**  
      http://d2.naver.com/helloworld/591319    
-    
+     
 ### 모듈화를 구성하려면  
 > * **Scope (스코프)** : 모든 모듈은 자신만의 독립적인 실행 영역이 있어야 한다.
 > * **Definition (정의)** : 모듈의 정의가 있어야 한다. 
@@ -53,7 +55,8 @@ define(["require", "./relative/name"], function(require) {
     var mod = require("./relative/name");
 });
 ```
-
+  
+<br>
 
 ## ES6의 Module 문법
 >  * https://hacks.mozilla.org/2015/08/es6-in-depth-modules/   
@@ -64,9 +67,10 @@ ES6의 export/import 는 전역 변수 오염없이 모듈을 선언하고 사�
 특별한 키워드를 사용하지 않으며 그냥 스크립트처럼 읽으며, 기존 버전과 차이점 2가지가 있다.
 * ES6 모듈은 `use strict` 를 사용하지 않더라도 자동으로 strict 모드가 된다.
 * ES6 모듈은 `import` 와 `export` 를 사용한다.
+  
+  
 
-
-## Export : 모듈 선언
+### Export : 모듈 선언
 모듈을 전역으로 혹은 다른 모듈에서 사용하고 싶을 때  `export` 로 선언한다. 
 
 ```javascript
@@ -102,7 +106,7 @@ Babel 사이트의 REPL 에서 확인하면 `export` 는 `defineProperty` 로 �
   
   
   
-## Import : 모듈 사용
+### Import : 모듈 사용
 * `import` 로 선언된 모듈을 사용한다. 
   
 ```javascript
@@ -123,10 +127,10 @@ Babel 사이트의 REPL 에서 확인해 보면 `import` 는 `require` 를 사�
 
 * `import` 가 선언된 모듈을 실행하면 이미 실행되고 있는 모듈은 건너 뛴다.
 
+  
+  
 
-
-
-## Export lists
+### Export lists
 리스트 형태로 `export` 한다. 파일명을 표기하지 않아도 된다.  
 
 ```javascript
@@ -137,7 +141,9 @@ function detectCats(canvas, options) { /** codes **/ }
 class Kittydar { /** codes **/ }
 ```
   
-## Renaming imports and exports
+  
+
+### Renaming imports and exports
 모듈명의 별칭을 만든다. 사용하는 모듈명이 중복될 경우 사용하면 좋다. 
 ```javascript
 // 각 파일에서 flip 이라는 모듈이 중복된 경우 import 하면서 이름을 다시 만들 수 있다.
@@ -156,9 +162,10 @@ export {
 function v1() { ... }
 function v2() { ... }
 ```
+  
+  
 
-
-## Default exports
+### Default exports
 CommonJS 와 AMD 모듈에 존재하는 '상호 정보 교환이 가능한(interoperate)' 새로운 표준 문법이다.
 
 Node 프로젝트에서 `npm install lodash` 후  ladash 를 사용하면,  
@@ -203,7 +210,7 @@ export default {
 ```
    
   
-## Module objects
+### Module objects
 `import *` 는  module namespace object 를 포함한다. 
 
 ```javascript 
@@ -212,9 +219,9 @@ import * as cows from "cows";
 // cows 안의 moo() 사용 하고 싶으면
 cows.moo();
 ```
-
-
-## Aggregating modules 
+  
+  
+### Aggregating modules 
 작성한 모듈을 패키징 할 때, 메인 모듈이 또 다른 모듈을 포함하여 내보낼 수 있다. 
 ```javascript
 export {Tea, Cinnamon} from "sri-lanka";
@@ -226,9 +233,7 @@ export * from "singapore";
 
 `export * from` 사용은 기존 모듈 선언에도 영향을 주기 때문에 주의해야 한다. 
 
-
-
-  
+<br>      
   
 ## What does import actually do?
 
@@ -244,7 +249,7 @@ JS 엔진은 `import` 를 만나 모모듈을 실행할 때 다음과 같은 단
 4. **Run time** 
  마침내 newly-loaded module 실행된다. 코드 라인에서 `import` 를 만날 때까지 아무일도 발생하지 않는다. 
 
- 
+<br> 
   
 ## Module Loader 
 위에 예시한대로 모듈 로더는 아직 표준 문법이 제정되지 않은 상태이다. 
@@ -277,6 +282,7 @@ System.get("jquery");
 System.set("jquery", Module({$: $})); // WARNING: not yet finalized
 ````
  
+<br>
 
 ## 언제 ES6 module 을 사용할 수 있을까?
 * 아직은 표준이 아니라서 Babel, [Traceur](https://github.com/google/traceur-compiler#what-is-traceur) 와 같은 트랜스파일러를 사용해야 한다. 
@@ -285,4 +291,3 @@ System.set("jquery", Module({$: $})); // WARNING: not yet finalized
   * https://github.com/systemjs/systemjs
 
 * `<script type=module>` 와 같이 덧붙이는 방법도 [JavaScript Loader Standard](https://github.com/whatwg/loader) 에서 고려중이라고 한다.
-
