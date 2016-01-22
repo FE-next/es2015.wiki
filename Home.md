@@ -27,5 +27,5 @@
 
 
 ## References
-* ECMAScript 6 — New Features: Overview & Comparison : http://es6-features.org/
-* Mozilla 웹 기술 블로그 > ES6 In Depth Articles : http://hacks.mozilla.or.kr/category/es6-in-depth/
+* http://es6-features.org/
+* http://hacks.mozilla.or.kr/category/es6-in-depth/
