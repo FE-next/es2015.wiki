@@ -1,1 +1,31 @@
-Welcome to the es2015 wiki!
+> Welcome to the es2015 wiki!
+
+# ES2015 스터디
+
+### 1주차 (16/01/05) 
+* [Next Javascript ES2015 시작하기 - By JK ](http://www.slideshare.net/jinkwonlee52/next-javascript-es2015)
+* (무턱대고) ES2015 로 Spinbox 만들어 와서 개발 환경 설정 등에 대한 토론
+
+### 2주차 (16/01/12)
+- [Constants](https://github.com/FE-next/es2015/wiki/Constants)
+- [Scope](https://github.com/FE-next/es2015/wiki/Scope)
+- [Arrow Functions](https://github.com/FE-next/es2015/wiki/Arrow-Functions)
+- [Extended Parameter Handling](https://github.com/FE-next/es2015/wiki/Extended-Parameter-Handling)
+- [Template Literals](https://github.com/FE-next/es2015/wiki/Template-Literals)
+- [Extended Literals](https://github.com/FE-next/es2015/wiki/Extended-Literals)
+
+### 3주차 (16/01/19)
+- [Enhanced Object Properties](https://github.com/FE-next/es2015/wiki/Enhanced-Object-Properties)
+- [Destructuring Assignment_1](https://github.com/FE-next/es2015/wiki/Destructuring Assignment_1)
+- [Destructuring Assignment_2](https://github.com/FE-next/es2015/wiki/Destructuring-Assignment_2)
+- [Modules (1)](https://github.com/FE-next/es2015/wiki/Modules)
+
+### 4주차 (16/01/26)
+- Symbol Type
+- Generators
+- Modules (2) 
+
+
+## References
+* ECMAScript 6 — New Features: Overview & Comparison : http://es6-features.org/
+* Mozilla 웹 기술 블로그 > ES6 In Depth Articles : http://hacks.mozilla.or.kr/category/es6-in-depth/
