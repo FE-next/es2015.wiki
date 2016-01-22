@@ -16,9 +16,9 @@ Node.js를 다뤄 보셨거나 CommonJS, AMD 개념을 잘 알고 있다면 ES6 
      http://d2.naver.com/helloworld/591319    
     
 ### 모듈화를 구성하려면  
-* **Scope (스코프)** : 모든 모듈은 자신만의 독립적인 실행 영역이 있어야 한다.
-* **Definition (정의)** : 모듈의 정의가 있어야 한다. 
-* **Usage (사용)** : 모듈 사용을 할 수 있어야 한다.  
+> * **Scope (스코프)** : 모든 모듈은 자신만의 독립적인 실행 영역이 있어야 한다.
+> * **Definition (정의)** : 모듈의 정의가 있어야 한다. 
+> * **Usage (사용)** : 모듈 사용을 할 수 있어야 한다.  
 
 **서버사이드 JS 환경을 예를 들자면,**
 * 파일마다 독립된 Scope 가 있고,  
@@ -46,18 +46,22 @@ moduleA.sum(a,b); // 10;   ( 1 + 2 + 3 + 4 )
   * 파일 로드 순서에 따라 전역 변수를 덮어쓰게 되는 경우도 발생하는 등등... 
 
 이를 해결하기 위해, AMD(Asynchronous Module Definition) 는  define() 함수를 사용.  
-require.js (AMD 명세로 구현, commonJS  포맷도 지원) 
- 예시 못 넣음 
+require.js (AMD 명세로 구현, commonJS  포맷도 지원)  예시를 참고한다. 
+
+```javascript
+define(["require", "./relative/name"], function(require) {
+    var mod = require("./relative/name");
+});
+```
 
 
 ## ES6의 Module 문법
-> [안내] 정리 참고 링크 
 >  * https://hacks.mozilla.org/2015/08/es6-in-depth-modules/   
 >  * http://es6-features.org/#ValueExportImport  
 
 ES6의 export/import 는 전역 변수 오염없이 모듈을 선언하고 사용할 수 있도록 지원한다.
 
-특별한 키워드를 사용하지 않으며 그냥 스크립트처럼 읽는다. 차이점 2가지가 있다.
+특별한 키워드를 사용하지 않으며 그냥 스크립트처럼 읽으며, 기존 버전과 차이점 2가지가 있다.
 * ES6 모듈은 `use strict` 를 사용하지 않더라도 자동으로 strict 모드가 된다.
 * ES6 모듈은 `import` 와 `export` 를 사용한다.
 
@@ -87,10 +91,8 @@ function resizeCanvas() {
 
 Babel 사이트의 REPL 에서 확인하면 `export` 는 `defineProperty` 로 구현하고 있음을 알 수 있다. [ [링크](https://babeljs.io/repl/#?experimental=false&evaluate=true&loose=false&spec=false&code=export%20function%20detectCats(canvas%2C%20options)%20%7B%0D%0A%20%20var%20kittydar%20%3D%20new%20Kittydar(options)%3B%0D%0A%20%20return%20kittydar.detectCats(canvas)%3B%0D%0A%7D%0D%0A) ]
 
-  * MDN > Object.defineProperty()
-    https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty
-  * MSDN > Object.defineProperties 함수(JavaScript)
-    https://msdn.microsoft.com/ko-kr/library/ff800817(v=vs.94).aspx
+  * [MDN > Object.defineProperty()](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty)
+  * [MSDN > Object.defineProperties 함수(JavaScript)](https://msdn.microsoft.com/ko-kr/library/ff800817(v=vs.94).aspx)
  
  
 * `export` 는 어떠한 top-level 에서든 사용 할 수 있다. ( `function`, `class`, `var`, `let`, `const` )
@@ -141,8 +143,9 @@ class Kittydar { /** codes **/ }
 // 각 파일에서 flip 이라는 모듈이 중복된 경우 import 하면서 이름을 다시 만들 수 있다.
 import {flip as flipOmelet} from "eggs.js";
 import {flip as flipHouse} from "real-estate.js";
-
-
+```
+  
+```javascript
 // export 선언 시에도 이름을 다르게 쓸 수 있다. 
 export {
   v1 as streamV1,
@@ -156,9 +159,9 @@ function v2() { ... }
 
 
 ## Default exports
-CommonJS 와 AMD 모듈에 존재하는 (interoperate : 상호 정보 교환이 가능한) 새로운 표준 문법이다.
+CommonJS 와 AMD 모듈에 존재하는 '상호 정보 교환이 가능한(interoperate)' 새로운 표준 문법이다.
 
-Node 프로젝트에서 `npm install lodash` 후  ladash 를 사용하면,
+Node 프로젝트에서 `npm install lodash` 후  ladash 를 사용하면,  
 ```javascript
 // 방법 1
 import {each, map} from "lodash";
@@ -166,8 +169,7 @@ each([3, 2, 1], x => console.log(x));
 
 // 방법 2
 import _ from "lodash";
-
-// 이는 아래 선언의 축약형이다. 
+// 위 방식은 아래와 같은 선언의 축약형이다. 
 import {default as _} from "lodash";
 ```
 
@@ -175,27 +177,35 @@ import {default as _} from "lodash";
 
 
 ```javascript
-// ES6 equivalent of `var colors = require("colors/safe");`
-import colors from "colors/safe";
+// require
+var colors = require("colors/safe");
 
+// ES6
+import colors from "colors/safe";
+```
+
+
+```javascript
 // default 는 rename 할 때도 이미 사용하고 있음. 
 let myObject = {
   field1: value1,
   field2: value2
 };
 export {myObject as default};
+```
 
+```javascript
 // 더 나은, 더 짧은 방법
 export default {
   field1: value1,
   field2: value2
 };
 ```
-
-  
+   
   
 ## Module objects
 `import *` 는  module namespace object 를 포함한다. 
+
 ```javascript 
 import * as cows from "cows";
 
@@ -204,50 +214,51 @@ cows.moo();
 ```
 
 
-## Aggregating modules
-  
-
+## Aggregating modules 
+작성한 모듈을 패키징 할 때, 메인 모듈이 또 다른 모듈을 포함하여 내보낼 수 있다. 
 ```javascript
-// world-foods.js 
-
-// import "sri-lanka" and re-export some of its exports
 export {Tea, Cinnamon} from "sri-lanka";
-
-// import "equatorial-guinea" and re-export some of its exports
 export {Coffee, Cocoa} from "equatorial-guinea";
 
-// import "singapore" and export ALL of its exports
+// "singapore" 를 import 할 때 다른 모듈들이 포함된다. 
 export * from "singapore";
 ```
+
+`export * from` 사용은 기존 모듈 선언에도 영향을 주기 때문에 주의해야 한다. 
+
+
 
   
   
 ## What does import actually do?
-JS 엔진은 모듈을 실행할 때 다음과 같은 단계들이 일어난다.
 
-1. Parsing
+JS 엔진은 `import` 를 만나 모모듈을 실행할 때 다음과 같은 단계들이 일어난다.
+
+1. **Parsing**  
   모듈의 소스 코드를 읽고, 문법 오류를 검사를 실행한다. 
-2. Loading
-  import 된 모듈의 로딩을 실행한다. **(아직 표준화 되지 않음)** 
-3. Linking 
+2. **Loading**  
+  `import` 된 모듈의 로딩을 실행한다. **(아직 표준화 되지 않음)** 
+3. **Linking**  
   새로운 모듈의 모듈 스코프 정의, 모듈 선언 바인딩, 다른 모듈의 포함.
   `import {cake} from "paleo"` 에서 paleo 모듈이 없으면 `cake` 선언도 없기 때문에 여기서 에러를 만난다. 
-4. Run time
+4. **Run time** 
  마침내 newly-loaded module 실행된다. 코드 라인에서 `import` 를 만날 때까지 아무일도 발생하지 않는다. 
 
  
   
 ## Module Loader 
- 
-### Not part of ES2015
-This is left as implementation-defined within the ECMAScript 2015 specification. The eventual standard will be in WHATWG's Loader specification, but that is currently a work in progress. What is below is from a previous ES2015 draft.
+위에 예시한대로 모듈 로더는 아직 표준 문법이 제정되지 않은 상태이다. 
 
-Module loaders support:
-* Dynamic loading
-* State isolation
-* Global namespace isolation
-* Compilation hooks
-* Nested virtualization
+> **Not part of ES2015**
+> This is left as implementation-defined within the ECMAScript 2015 specification. The eventual standard will be in WHATWG's Loader specification, but that is currently a work in progress. What is below is from a previous ES2015 draft.
+>   
+> Module loaders support:
+> * Dynamic loading
+> * State isolation
+> * Global namespace isolation
+> * Compilation hooks
+> * Nested virtualization
+  
 
 ```javascript
 // Dynamic loading – ‘System’ is default loader
@@ -267,13 +278,11 @@ System.set("jquery", Module({$: $})); // WARNING: not yet finalized
 ````
  
 
-
 ## 언제 ES6 module 을 사용할 수 있을까?
-아직은 표준이 아니라서 Babel, Traceur 와 같은 트랜스파일러를 사용해야 한다. 
-RequireJS처럼 비동기 모듈 로딩이 필요한 상황이라면 SystemJS 를 고려해보는 것도 좋다고 함.  (babel은 이것을 쓰는 듯)
-* http://ohgyun.com/588
-* https://github.com/systemjs/systemjs
+* 아직은 표준이 아니라서 Babel, [Traceur](https://github.com/google/traceur-compiler#what-is-traceur) 와 같은 트랜스파일러를 사용해야 한다. 
+* RequireJS처럼 비동기 모듈 로딩이 필요한 상황이라면 SystemJS 를 고려해보는 것도 좋다고 함.(babel은 이것을 쓰는 듯)
+  * http://ohgyun.com/588
+  * https://github.com/systemjs/systemjs
 
-`<script type=module>` 와 같이 덧붙이는 방법도  JavaScript Loader Standard  에서 고려 중인 듯 
-
+* `<script type=module>` 와 같이 덧붙이는 방법도 [JavaScript Loader Standard](https://github.com/whatwg/loader) 에서 고려중이라고 한다.
 
