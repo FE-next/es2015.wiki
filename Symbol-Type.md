@@ -1,7 +1,7 @@
 ## Symbol Type
 
 일단 외우세요~  
-** Symbol은 새로운 데이터 타입이다. **
+**Symbol은 새로운 데이터 타입이다.**
 
 ## 기존(ES5)의 자바스크립트 데이터 타입
  - Undefined
