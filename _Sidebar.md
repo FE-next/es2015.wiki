@@ -9,3 +9,4 @@
 - [Destructuring Assignment_1](https://github.com/FE-next/es2015/wiki/Destructuring Assignment_1)
 - [Destructuring Assignment_2](https://github.com/FE-next/es2015/wiki/Destructuring-Assignment_2)
 - [Modules](https://github.com/FE-next/es2015/wiki/Modules)
+- [Symbol](https://github.com/FE-next/es2015/wiki/Symbol-Type)
