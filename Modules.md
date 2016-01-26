@@ -262,8 +262,8 @@ JS 엔진은 `import` 를 만나 모듈을 실행할 때 다음과 같은 단계
 3. **Linking**  
   새로운 모듈의 모듈 스코프 정의, 모듈 선언 바인딩, 다른 모듈의 포함.
   `import {cake} from "paleo"` 에서 paleo 모듈이 없으면 `cake` 선언도 없기 때문에 여기서 에러를 만난다. 
-4. **Run time** 
- 마침내 newly-loaded module 실행된다. 코드 라인에서 `import` 를 만날 때까지 아무일도 발생하지 않는다. 
+4. **Run time**  
+  마침내 newly-loaded module 실행된다. 코드 라인에서 `import` 를 만날 때까지 아무일도 발생하지 않는다. 
 
 <br> 
 
