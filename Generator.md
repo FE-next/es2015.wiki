@@ -74,7 +74,6 @@ console.log(iter.next());
 console.log(iter.next());
 ```
 
-
 ### ES5
 ```javascript
 'use strict';
