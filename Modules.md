@@ -277,7 +277,7 @@ JS 엔진은 `import` 를 만나 모듈을 실행할 때 다음과 같은 단계
 - error를 수정해 주지 않기 때문에 error가 발생하면 실행도 되지 않는다.   
 - hooking을 할 수 없다.  
 
-위의 방식대로 `import`된 모듈들을 사용하게 된다면 static한 programming language가 됩니다.  
+위의 방식대로 `import`된 모듈들을 사용하게 된다면 static module structure한 programming language가 됩니다.  
 dynamic programming이 되지 않습니다. (예를들어 lazy loading과 같이/ C++언어에서는 DLL파일)  
 dynamic하게 programming을 하기 위해서는 서드파티 import가 필요합니다.  
   
