@@ -281,6 +281,11 @@ JS 엔진은 `import` 를 만나 모듈을 실행할 때 다음과 같은 단계
 dynamic programming이 되지 않습니다. (예를들어 lazy loading과 같이/ C++언어에서는 DLL파일)  
 dynamic하게 programming을 하기 위해서는 서드파티 import가 필요합니다.  
   
+### Benefit Static Module Structure
+Static Module Structure의 구조의 장점은
+  - bundling(webpack과 같은 bundler를 사용) 하면서 dead code를 제거할수 있다.
+  - faster lookup (모듈, 변수등 찾는게 빨라진다)
+
 ## Module Loader 
 위에 예시한대로 모듈 로더는 아직 표준 문법이 제정되지 않은 상태이다. 
 
