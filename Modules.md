@@ -270,7 +270,7 @@ JS 엔진은 `import` 를 만나 모듈을 실행할 때 다음과 같은 단계
 
 ## Static vs. dynamic, or: rules and how to break them  
 위에 나와 있는대로 `import`된 모듈들의 실행되기 전에 단계들을 살펴 보았습니다.  
-단계들을 살펴보면   
+단계들을 뜯어보면 아래와 같이 볼수도 있는데요.   
  
 - `import`된 모듈은 `export`가 없다면 모듈을 사용할 수 없다.   
 - 실행 되기전에 모든 dependencies 모듈들을 load되고, parsing되고, link가 되어져야 실행이 될 수 있다.   
