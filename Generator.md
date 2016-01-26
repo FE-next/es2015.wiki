@@ -2,10 +2,12 @@
 
 ## Generator 는 ES2015의 가장 마법 같은 요소입니다.  
 정말 기존 JS에는 전혀 없던, 너무나도 다른 새로운 것입니다.  
-코드를 간결하게 만들고 “콜백 지옥 (callback hell)”을 제거할 수 있습니다.  
-
+코드를 간결하게 만들고 “콜백 지옥 (callback hell)”을 제거할 수 있습니다. 
+Good Bye callback hell. 
 
 ## 문법
+여기서 포인터는 잊으세요. *은 단지 *제너레이터** 임을 지정해 줄 뿐입니다.  
+yield 구문에 익숙해 주세요. 단지 break와도 같은 아이일 뿐입니다.
 
 ```javascript
 function* name([param[, param[, ... param]]]) {
