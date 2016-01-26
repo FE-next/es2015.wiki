@@ -144,7 +144,6 @@ Babel 사이트의 REPL 에서 확인해 보면 `import` 는 `require` 를 사�
 * hoist가능하다.
 * read-only
   변수를 가져올수 있으나 변경이 불가능하다. 단 객체(object)내부 속성은 변경가능하다.
-* cyclic dependency 지원  
   
 
 ### Export lists
