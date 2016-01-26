@@ -45,10 +45,10 @@ Generator는 함수 처리안의 임의의 장소에서 처리를 중단/재개�
 보통 Coroutine을 Thread와 비슷한 개념이라고 말하기도 하는데, 저는 이것이 Coroutine을 이해하기 어렵게 만든다고 생각합니다. 
 결과적으로 보면 비슷한면이 많습니다. Thread와 Coroutine 모두 자신만의 스택이 존재하고 실행 순서를 가집니다. 하지만 Coroutine은 Thread가 아닙니다.
 
-Thread
+Thread  
 <img src="http://cfile1.uf.tistory.com/image/2342023C51F239C31792BA">
 
-Coroutine
+Coroutine  
 <img src="http://cfile6.uf.tistory.com/image/2541783C51F239C618B762">
 
 
