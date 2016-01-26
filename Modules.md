@@ -14,8 +14,16 @@
 Node.js를 다뤄 보셨거나 CommonJS, AMD 개념을 잘 알고 있다면 ES6 에서도 지원하는구나 하고 넘어가겠지만 (저처럼) 잘 모르시는 분들은 아래 글들을 읽어 두면 ES6의 Modules 명세의 이해가 더 잘 될 거에요.      
   1. **JavaScript 표준을 위한 움직임: CommonJS와 AMD**  
      http://d2.naver.com/helloworld/12864  
+     - compact syntax
+     - 동기(synchronized) 로딩
+     - 서버사이드 언어(?)
   2. **RequireJS - AMD의 이해와 개발**  
      http://d2.naver.com/helloworld/591319    
+     - 살짝 복잡하고 애매모호한 syntax 구조
+     - eval()없이 AMD 이용가능
+     - 비동기(asynchronized) 로딩지원
+     - browser지원
+
      
 ### 모듈화를 구성하려면  
 > * **Scope (스코프)** : 모든 모듈은 자신만의 독립적인 실행 영역이 있어야 한다.
@@ -63,6 +71,8 @@ define(["require", "./relative/name"], function(require) {
 >  * http://es6-features.org/#ValueExportImport  
 
 ES6의 export/import 는 전역 변수 오염없이 모듈을 선언하고 사용할 수 있도록 지원한다.
+  - AMD, CommonJS의 해피한 부분만 가져올려고 노력
+  - 간결한 문법, cyclic dependency, 비동기/동기 로딩 등...   
 
 특별한 키워드를 사용하지 않으며 그냥 스크립트처럼 읽으며, 기존 버전과 차이점 2가지가 있다.
 * ES6 모듈은 `use strict` 를 사용하지 않더라도 자동으로 strict 모드가 된다.
@@ -103,7 +113,12 @@ Babel 사이트의 REPL 에서 확인하면 `export` 는 `defineProperty` 로 �
 * 전역 `Object` 나 `Array` 처럼 사용 할 수 있다. 
 * 즉시 호출 함수 표현식(IIFE) 나  Callback 없이 선언이 되었다. ( ? )
 * 작성한 모듈을 웹 브라우저에서 실행시키고 싶다면 `document` , `XMLHttpRequest` 를 사용한다. ( ? )
-  
+* named export, default export로 나눈다  
+  * named export
+    한파일안에 여러가지 모듈들을 export할 수 있다.
+  * default export
+    한파일 안에 한가지 대표(main) 모듈을 export할 수 있다.
+    중복됬을시에 제일 밑에 있는 default를 export한다.
   
   
 ### Import : 모듈 사용
@@ -126,8 +141,10 @@ Babel 사이트의 REPL 에서 확인해 보면 `import` 는 `require` 를 사�
 
 
 * `import` 가 선언된 모듈을 실행하면 이미 실행되고 있는 모듈은 건너 뛴다.
-
-  
+* hoist가능하다.
+* read-only
+  변수를 가져올수 있으나 변경이 불가능하다. 단 객체(object)내부 속성은 변경가능하다.
+* cyclic dependency 지원  
   
 
 ### Export lists
@@ -237,7 +254,7 @@ export * from "singapore";
   
 ## What does import actually do?
 
-JS 엔진은 `import` 를 만나 모모듈을 실행할 때 다음과 같은 단계들이 일어난다.
+JS 엔진은 `import` 를 만나 모듈을 실행할 때 다음과 같은 단계들이 일어난다.
 
 1. **Parsing**  
   모듈의 소스 코드를 읽고, 문법 오류를 검사를 실행한다. 
@@ -250,6 +267,20 @@ JS 엔진은 `import` 를 만나 모모듈을 실행할 때 다음과 같은 단
  마침내 newly-loaded module 실행된다. 코드 라인에서 `import` 를 만날 때까지 아무일도 발생하지 않는다. 
 
 <br> 
+
+
+## Static vs. dynamic, or: rules and how to break them  
+위에 나와 있는대로 `import`된 모듈들의 실행되기 전에 단계들을 살펴 보았습니다.  
+단계들을 면밀히 살펴보면 아래와 같은 제약조건들이 생기는데요. 
+ 
+- `import`된 모듈은 `export`가 없다면 모듈을 사용할 수 없다.   
+- 실행 되기전에 모든 dependencies 모듈들을 load되고, parsing되고, link가 되어져야 실행이 될 수 있다.   
+- error를 수정해 주지 않기 때문에 error가 발생하면 실행도 되지 않는다.   
+- hooking을 할 수 없다.  
+
+위의 방식대로 `import`된 모듈들을 사용하게 된다면 static한 programming language가 됩니다.  
+dynamic programming이 되지 않습니다. (예를들어 lazy loading과 같이/ C++언어에서는 DLL파일)  
+dynamic하게 programming을 하기 위해서는 서드파티 import가 필요합니다.  
   
 ## Module Loader 
 위에 예시한대로 모듈 로더는 아직 표준 문법이 제정되지 않은 상태이다. 
