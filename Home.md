@@ -21,9 +21,9 @@
 - [Modules (1)](https://github.com/FE-next/es2015/wiki/Modules)
 
 ### 4주차 (16/01/26)
-- Symbol Type
-- Generators
-- Modules (2) 
+- [Symbol Type](https://github.com/FE-next/es2015/wiki/Symbol-Type)
+- [Generators](https://github.com/FE-next/es2015/wiki/Generator)
+- [Modules (2)](https://github.com/FE-next/es2015/wiki/Modules)
 
 
 ## References
