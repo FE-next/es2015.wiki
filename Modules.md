@@ -285,7 +285,8 @@ dynamic하게 programming을 하기 위해서는 서드파티 import가 필요�
 Static Module Structure의 구조의 장점은
   - bundling(webpack과 같은 bundler를 사용) 하면서 dead code를 제거할수 있다.
   - faster lookup (모듈, 변수등 찾는게 빨라진다)
-
+  - sync/async loading support
+  
 ## Module Loader 
 위에 예시한대로 모듈 로더는 아직 표준 문법이 제정되지 않은 상태이다. 
 
