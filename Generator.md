@@ -2,12 +2,12 @@
 
 ## Generator 는 ES2015의 가장 마법 같은 요소입니다.  
 정말 기존 JS에는 전혀 없던, 너무나도 다른 새로운 것입니다.  
-코드를 간결하게 만들고 “콜백 지옥 (callback hell)”을 제거할 수 있습니다. 
+코드를 간결하게 만들고 “콜백 지옥 (callback hell)”을 제거할 수 있습니다.  
 Good Bye callback hell. 
 
 ## 문법
-여기서 포인터는 잊으세요. \*은 단지 *제너레이터* 임을 지정해 줄 뿐입니다.  
-yield 구문에 익숙해 주세요. 단지 break와도 같은 아이일 뿐입니다.
+여기서 포인터는 잊으세요. `*` 은 단지 *제너레이터* 임을 지정해 줄 뿐입니다.  
+`yield` 구문에 익숙해 주세요. 단지 `break`와도 같은 아이일 뿐입니다.
 
 ```javascript
 function* name([param[, param[, ... param]]]) {
@@ -21,9 +21,9 @@ function* name([param[, param[, ... param]]]) {
 Generator 는 빠져나갔다가 나중에 다시 돌아올 수 있는 함수입니다.  
 이때 컨텍스트(변수 값)는 나가고 다시 들어오는 중에도 그대로 저장되어 있게 됩니다.  
 Generator function 은 호출하더라도 함수가 즉시 실행되지 않습니다. 대신 함수를 위한 iterator object 가 반환됩니다. 
-iterator 의 next() 메서드가 호출되면, generator function 이 실행되는데, iterator 로부터 리턴할 값을 가리키는 첫번째 yield expression 까지 실행되거나 
-또는 다른 generator function 에 위임하는 yield* 까지 실행되게 됩니다. 
-next() 메서드는 value 속성과 generator가 마지막 값을 갖는지를 표시할 done 속성을 가진 객체를 반환합니다.
+iterator 의 `next()` 메서드가 호출되면, generator function 이 실행되는데, iterator 로부터 리턴할 값을 가리키는 첫번째 yield expression 까지 실행되거나 
+또는 다른 generator function 에 위임하는 `yield*`까지 실행되게 됩니다. 
+`next()` 메서드는 value 속성과 generator가 마지막 값을 갖는지를 표시할 `done` 속성을 가진 객체를 반환합니다.
 
 이 구조는 일반적으로 코루틴(co-rutine)이라 불립니다.
 
@@ -53,10 +53,10 @@ Coroutine
 
 
 ## 핵심 콕콕!
-1. 일반 함수는 *function* 키워드로 시작되지만, 제너레이터-함수는 *function** 키워드로 시작합니다.
-2. 제너레이터-함수 안에는 yield 구문이 존재합니다. yield 구문의 문법은 return 구문과 비슷합니다.
-3. 차이점은 함수의 경우 (심지어 제너레이터-함수의 경우도) return 구문은 한번만 실행되지만, 제너레이터-함수의 yield 구문은 여러번 실행됩니다.  
-4. yield 구문은 제너레이터의 실행을 멈췄다가 다음에 다시 시작할 수 있게 만듭니다.
+1. 일반 함수는 `function` 키워드로 시작되지만, 제너레이터-함수는 `function*` 키워드로 시작합니다.
+2. 제너레이터-함수 안에는 `yield` 구문이 존재합니다. `yield` 구문의 문법은 `return` 구문과 비슷합니다.
+3. 차이점은 함수의 경우 (심지어 제너레이터-함수의 경우도) `return` 구문은 한번만 실행되지만, 제너레이터-함수의 `yield` 구문은 여러번 실행됩니다.  
+4. `yield` 구문은 제너레이터의 실행을 멈췄다가 다음에 다시 시작할 수 있게 만듭니다.
 
 
 ## 가장 기초적인 예제
