@@ -112,5 +112,8 @@ let arr = [3, 5, 2, 2, 5, 5];
 let unique = [...new Set(arr)]; // [3, 5, 2]
 ```
 ## Map Data-Structure
+**Map**은 다들 아시겠지만 데이터가 key/value로 이루어져 있습니다.  
+key, value는 기본 데이터 타입, 객체 타입 모두 사용가능합니다.
+
 
 ## Weak-Link Data-Structures
