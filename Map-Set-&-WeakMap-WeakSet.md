@@ -77,10 +77,11 @@ for(let value of s) {
 // value: bar
 ```
 ### Iterator Object
-`entries()`, `values()` 메소드를 이용하여 Iterator 객체를 얻을 수 있습니다.  
+`entries()`, `values()`, `keys()`, `[Symbol.iterator]`를 이용하여 Iterator 객체를 얻을 수 있습니다. (참고 : [Symbol.iterator](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator))  
 Iterator 객체이므로 `for-of`를 이용하여 순회가 가능합니다.
 ```javascript
 // 1) entries
+// [key, value] 형태로 리턴됩니다.
 var s = new Set(['foo', 'bar', 1]);
 
 var iterator = s.entries();
@@ -90,15 +91,16 @@ console.log(iterator.next().value);  // ["bar","bar"]
 console.log(iterator.next().value);  // [1,1]
 
 // 2) values
+// 오직 key 값만 리턴됩니다.
 var s = new Set(['foo', 'bar', 1]);
 
-var iterator = s.values();   // or s.keys();
+var iterator = s.values();   // or s.keys(); or s[Symbol.iterator]();
 
 console.log(iterator.next().value);  // foo
 console.log(iterator.next().value);  // bar
 console.log(iterator.next().value);  // 1
 ```
-### 다양한 사용 방법들
+### 이외의.. 사용 방법들
 1) Spread Opeartor를 이용하여 Set 객체를 배열로 변경 할 수 있습니다.
 ```javascript
 let set = new Set(['red', 'green', 'blue']);
