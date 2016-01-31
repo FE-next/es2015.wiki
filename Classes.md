@@ -117,13 +117,15 @@ Circle.prototype.constructor = Circle;
 ```
 ## Class Inheritance, From Expressions
 
-> Support for mixin-style inheritance by extending from expressions yielding function objects. [Notice: the generic aggregation function is usually provided by a library like this one, of course]
 > 함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
+
 > [주의: 물론, 일반적인 집약 관계 함수는 다음(https://github.com/rse/aggregation)과 같은 라이브러리를 통해 지원됨]
 
 > Association의 두 가지 
+
 > 1. aggregation 집약 관계 (예를 들자면 컴퓨터의 부품과의 관계로써 컴퓨터의 부품중에 마우스가 없어도 
 컴퓨터라고 말할수 있습니다.)
+
 > 2. Compositon 포함 관계 (예를 들면 사람의 몸으로 볼때 , 팔 ,다리, 머리 등 머하나가 없으면 안되는 경우 강한 관계를 말합니다.) 
 
 ```javascript
