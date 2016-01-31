@@ -12,4 +12,4 @@
 - [Symbol](https://github.com/FE-next/es2015/wiki/Symbol-Type)
 - [Generator](https://github.com/FE-next/es2015/wiki/Generator)
 - [Map/Set & WeakMap/WeakSet](https://github.com/FE-next/es2015/wiki/Map-Set-&-WeakMap-WeakSet)
-- [Clesses](https://github.com/FE-next/es2015/wiki/Clesses)
+- [Classes](https://github.com/FE-next/es2015/wiki/Classes)
