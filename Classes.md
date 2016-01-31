@@ -81,7 +81,8 @@ var Polygon = class Polygon {
 > 더 직관적이고, OOP-스타일이며, 상투적인 문구에서 자유로운 상속
 >
 > extends 키워드를 사용하여, 클래스 선언이나 클래스 표현식에서 다른 클래스의 자식 클래스를 생성
-> 
+
+ 
 ```javascript
 //es6
 class Rectangle extends Shape {
@@ -115,6 +116,7 @@ Circle.prototype = Object.create(Shape.prototype);
 Circle.prototype.constructor = Circle;
 ```
 ## Class Inheritance, From Expressions
+
 > Support for mixin-style inheritance by extending from expressions yielding function objects. [Notice: the generic aggregation function is usually provided by a library like this one, of course]
 > 함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
 > [주의: 물론, 일반적인 집약 관계 함수는 다음(https://github.com/rse/aggregation)과 같은 라이브러리를 통해 지원됨]
