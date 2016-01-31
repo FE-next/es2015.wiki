@@ -119,7 +119,7 @@ Circle.prototype.constructor = Circle;
 
 > 함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
 
-> [주의: 물론, 일반적인 집약 관계 함수는 다음(https://github.com/rse/aggregation)과 같은 라이브러리를 통해 지원됨]
+> [주의: 물론, 일반적인 집약 관계 함수는 다음 (https://github.com/rse/aggregation) 과 같은 라이브러리를 통해 지원됨]
 
 > Association의 두 가지 
 
