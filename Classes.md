@@ -59,6 +59,7 @@ Shape.prototype.move = function (x, y) {
 
 이름을 가진 클래스 표현식의 클래스 이름은, 지역 유효범위를 가짐
 
+
 ```javascript
 // unnamed
 var Polygon = class {
@@ -67,7 +68,6 @@ var Polygon = class {
     this.width = width;
   }
 };
-
 // named
 var Polygon = class Polygon {
   constructor(height, width) {
@@ -76,3 +76,113 @@ var Polygon = class Polygon {
   }
 };
 ```
+
+## Class Inheritance 클래스 상속
+> 더 직관적이고, OOP-스타일이며, 상투적인 문구에서 자유로운 상속
+>
+> extends 키워드를 사용하여, 클래스 선언이나 클래스 표현식에서 다른 클래스의 자식 클래스를 생성
+> 
+```javascript
+//es6
+class Rectangle extends Shape {
+    constructor (id, x, y, width, height) {
+        super(id, x, y)
+        this.width  = width
+        this.height = height
+    }
+}
+class Circle extends Shape {
+    constructor (id, x, y, radius) {
+        super(id, x, y)
+        this.radius = radius
+    }
+}
+```
+```javascript
+//es5
+var Rectangle = function (id, x, y, width, height) {
+    Shape.call(this, id, x, y);
+    this.width  = width;
+    this.height = height;
+};
+Rectangle.prototype = Object.create(Shape.prototype);
+Rectangle.prototype.constructor = Rectangle;
+var Circle = function (id, x, y, radius) {
+    Shape.call(this, id, x, y);
+    this.radius = radius;
+};
+Circle.prototype = Object.create(Shape.prototype);
+Circle.prototype.constructor = Circle;
+```
+## Class Inheritance, From Expressions
+> Support for mixin-style inheritance by extending from expressions yielding function objects. [Notice: the generic aggregation function is usually provided by a library like this one, of course]
+> 함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
+> [주의: 물론, 일반적인 집약 관계 함수는 다음(https://github.com/rse/aggregation)과 같은 라이브러리를 통해 지원됨]
+
+> Association의 두 가지 
+> 1. aggregation 집약 관계 (예를 들자면 컴퓨터의 부품과의 관계로써 컴퓨터의 부품중에 마우스가 없어도 
+컴퓨터라고 말할수 있습니다.)
+> 2. Compositon 포함 관계 (예를 들면 사람의 몸으로 볼때 , 팔 ,다리, 머리 등 머하나가 없으면 안되는 경우 강한 관계를 말합니다.) 
+
+```javascript
+var aggregation = (baseClass, ...mixins) => {
+    let base = class _Combined extends baseClass {
+        constructor (...args) {
+            super(...args)
+            mixins.forEach((mixin) => {
+                mixin.prototype.initializer.call(this)
+            })
+        }
+    }
+    let copyProps = (target, source) => {
+        Object.getOwnPropertyNames(source)
+            .concat(Object.getOwnPropertySymbols(source))
+            .forEach((prop) => {
+            if (prop.match(/^(?:constructor|prototype|arguments|caller|name|bind|call|apply|toString|length)$/))
+                return
+            Object.defineProperty(target, prop, Object.getOwnPropertyDescriptor(source, prop))
+        })
+    }
+    mixins.forEach((mixin) => {
+        copyProps(base.prototype, mixin.prototype)
+        copyProps(base, mixin)
+    })
+    return base
+}
+
+class Colored {
+    initializer ()     { this._color = "white" }
+    get color ()       { return this._color }
+    set color (v)      { this._color = v }
+}
+
+class ZCoord {
+    initializer ()     { this._z = 0 }
+    get z ()           { return this._z }
+    set z (v)          { this._z = v }
+}
+
+class Shape {
+    constructor (x, y) { this._x = x; this._y = y }
+    get x ()           { return this._x }
+    set x (v)          { this._x = v }
+    get y ()           { return this._y }
+    set y (v)          { this._y = v }
+}
+
+class Rectangle extends aggregation(Shape, Colored, ZCoord) {}
+
+var rect = new Rectangle(7, 42)
+rect.z     = 1000
+rect.color = "red"
+console.log(rect.x, rect.y, rect.z, rect.color)
+```
+
+## Base Class Access
+> Intuitive access to base class constructor and methods.
+
+## Static Members
+> Simple support for static class members.
+
+## Getter/Setter
+> Getter/Setter also directly within classes (and not just within object initializers, as it is possible since ECMAScript 5.1).
