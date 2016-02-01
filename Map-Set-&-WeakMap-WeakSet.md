@@ -78,7 +78,7 @@ for(let value of s) {
 ```
 ### Iterator Object
 `entries()`, `values()`, `keys()`, `[Symbol.iterator]`를 이용하여 Iterator 객체를 얻을 수 있습니다. (참고 : [Symbol.iterator](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Symbol/iterator))  
-Iterator 객체이므로 `for-of`를 이용하여 순회가 가능합니다.
+리턴된 객체는 Iterator 객체이므로 `for-of`를 이용하여 순회가 가능합니다.
 ```javascript
 // 1) entries
 // [key, value] 형태로 리턴됩니다.
@@ -113,7 +113,40 @@ let unique = [...new Set(arr)]; // [3, 5, 2]
 ```
 ## Map Data-Structure
 **Map**은 다들 아시겠지만 데이터가 key/value로 이루어져 있습니다.  
-key, value는 기본 데이터 타입, 객체 타입 모두 사용가능합니다.
-
+key, value는 기본 데이터 타입, 객체 타입 모두 사용가능합니다.  
+대부분 Set과 동일한 메소드를 제공합니다.  
+그러나 하나 다른점이 있다면, Set은 데이터를 추가할 때 `add(value)`메소드를 사용하지만 Map은 `set(key, value)` 메소드를 사용합니다.
 
 ## Weak-Link Data-Structures
+WeakMap은 Map보다 약간 제한적입니다.  
+Map에 제공되는 interable 메소드가 제공되지 않습니다.  
+즉, `entries()`, `keys()`, `values()`, `forEach()`, `clear()` 메소드를 사용할 수 없습니다.  
+```javascript
+var weakMap = new WeakMap();
+weakMap.entries();            // error: weakMap.entries is not a function
+```
+또한, WeekMap의 key값은 **객체 타입**이여만 합니다.  
+기본타입(string, number, boolean, null, undefined, symbol)은 key값이 될 수 없습니다.
+```javascript
+var weakMap = new WeakMap();
+weakMap.set('key', 'hello');  // error: Invalid value used as weak map key
+```
+### 그렇기 때문에....!
+WeakMap의 key값은 객체타입 이기 때문에,  
+해당 key 객체가 제거가 되었을 때 Map안에 있는 데이터가 garbage collector에 의해서 제거됩니다.
+```javascript
+var weakMap = new WeakMap();
+
+var objectKey = {};
+
+weakMap.set(objectKey, 'hello');
+
+console.log(weakMap.has(objectKey));  // true
+
+objectKey = null;
+
+console.log(weakMap.has(objectKey));  // false
+```
+즉, key값을 객체로 제한함으로써 **메모리 누수**의 걱정이 없는 객체 타입이라고 생각할 수 있습니다.
+
+※ WeakSet도 기능이 비슷하므로 생략하겠습니다.
