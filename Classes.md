@@ -115,9 +115,9 @@ Circle.prototype.constructor = Circle;
 ```
 ## Class Inheritance, From Expressions
 
-> 함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
+함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
 
-> [주의: 물론, 일반적인 집약 관계 함수는 다음 (https://github.com/rse/aggregation) 과 같은 라이브러리를 통해 지원됨]
+[주의: 물론, 일반적인 집약 관계 함수는 다음 (https://github.com/rse/aggregation) 과 같은 라이브러리를 통해 지원됨]
 
 > Association의 두 가지 
 
@@ -181,11 +181,11 @@ console.log(rect.x, rect.y, rect.z, rect.color)
 ```
 
 ## Base Class Access
-> 직관적으로 부모 클래스의 생성자와 메소드에 접근할 수 있음
->
-> super 키워드는 객체의 부모가 가지고 있는 함수들을 호출하기 위해 사용
->
->프로토타입 기반으로 동작하므로 메서드명이 동일하다면 부모의 메서드를 덮어씀
+직관적으로 부모 클래스의 생성자와 메소드에 접근할 수 있음
+
+super 키워드는 객체의 부모가 가지고 있는 함수들을 호출하기 위해 사용
+
+프로토타입 기반으로 동작하므로 메서드명이 동일하다면 부모의 메서드를 덮어씀
 
 ```javascript
 // es6
