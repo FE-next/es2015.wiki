@@ -183,9 +183,37 @@ console.log(rect.x, rect.y, rect.z, rect.color)
 ## Base Class Access
 직관적으로 부모 클래스의 생성자와 메소드에 접근할 수 있음
 
-super 키워드는 객체의 부모가 가지고 있는 함수들을 호출하기 위해 사용
+*constructor* 메소드는 class 로 생성된 객체를 생성하고 초기화하기 위한 특수한 메소드
+
+"constructor" 라는 이름을 가진 메소드는 클래스 안에 한 개만 존재할 수 있음
+
+만약 클래스가 한 개를 초과하는 constructor 메소드를 포함하면 SyntaxError 가 발생
+
+constructor는 부모 클래스의 constructor를 호출하기 위해 *super* 키워드를 사용할 수 있음
+
+> *기본 생성자* 
+>
+> 만약 생성자를 지정하지 않을 경우 기본 생성자 메소드가 사용. 
+>
+> 기본적인 클래스의 기본 생성자 메소드는 :
+>
+> ```javascript
+> constructor() {}
+> ```
+>
+> 파생 클래스의 경우, 기본 생성자는 :
+
+> ```javascript
+> constructor(...args) {
+>  super(...args);
+> }
+> ```
+
+*super* 키워드는 객체의 부모가 가지고 있는 함수들을 호출하기 위해 사용
 
 프로토타입 기반으로 동작하므로 메서드명이 동일하다면 부모의 메서드를 덮어씀
+
+
 
 ```javascript
 // es6
@@ -238,8 +266,46 @@ Circle.prototype.toString = function () {
 };
 ```
 
+
 ## Static Members
 > Simple support for static class members.
+
+
+
+
+
+
+> *참고* 객체 리터럴의 super.prop 
+> 
+> 객체 리터럴로 아래와 같이 메소드를 선언한 경우, Object.setPrototypeOf()를 이용하면
+>
+> super.부모 클래스의 메소드()처럼 사용 가능
+
+>
+> ```javascript
+> // es6
+> var obj1 = {
+>   method1() {
+>    console.log("method 1");
+>   } 
+> }
+> var obj2 = {
+>   method2() {
+>    super.method1();
+>  	}
+> }
+> Object.setPrototypeOf(obj2, obj1);
+> obj2.method2(); // logs "method 1"
+> ```
+
+> ```
+> Object{}
+> - method2: function()...
+> - __proto__: Object
+> -- method1: function() ...
+> --- __proto__: Object
+> ```
+
 
 ## Getter/Setter
 > Getter/Setter also directly within classes (and not just within object initializers, as it is possible since ECMAScript 5.1).
