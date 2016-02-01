@@ -131,12 +131,11 @@ weakMap.entries();            // error: weakMap.entries is not a function
 var weakMap = new WeakMap();
 weakMap.set('key', 'hello');  // error: Invalid value used as weak map key
 ```
-### 그렇기 때문에....!
-WeakMap의 key값은 객체타입 이기 때문에,  
-해당 key 객체가 제거가 되었을 때 Map안에 있는 데이터가 garbage collector에 의해서 제거됩니다.
+WeakMap은 해당 key 객체가 제거가 되었을 때 Map안에 있는 데이터가 garbage collector에 의해서 제거됩니다.  
+그렇기 때문에, **메모리 누수**의 걱정이 없는 객체 타입입니다.
 ```javascript
+// 1) WeakMap 일 경우.
 var weakMap = new WeakMap();
-
 var objectKey = {};
 
 weakMap.set(objectKey, 'hello');
@@ -146,7 +145,21 @@ console.log(weakMap.has(objectKey));  // true
 objectKey = null;
 
 console.log(weakMap.has(objectKey));  // false
-```
-즉, key값을 객체로 제한함으로써 **메모리 누수**의 걱정이 없는 객체 타입이라고 생각할 수 있습니다.
 
+// 2) Map 일 경우.
+var map = new Map();
+var objectKey = {};
+
+map.set(objectKey, 'hello');
+
+console.log(map.has(objectKey));      // true
+
+objectKey = null;
+
+console.log(map.has(objectKey));      // false
+console.log(map.size);                // 그러나.. objectKey가 null임에도 불구하고 size는 1
+map.forEach(function(value){
+  console.log(value);                 // 결과 : hello
+});
+```
 ※ WeakSet도 기능이 비슷하므로 생략하겠습니다.
