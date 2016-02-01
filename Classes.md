@@ -181,7 +181,62 @@ console.log(rect.x, rect.y, rect.z, rect.color)
 ```
 
 ## Base Class Access
-> Intuitive access to base class constructor and methods.
+> 직관적으로 부모 클래스의 생성자와 메소드에 접근할 수 있음
+>
+> super 키워드는 객체의 부모가 가지고 있는 함수들을 호출하기 위해 사용
+>
+>프로토타입 기반으로 동작하므로 메서드명이 동일하다면 부모의 메서드를 덮어씀
+
+```javascript
+// es6
+class Shape {
+    …
+    toString () {
+        return `Shape(${this.id})`
+    }
+}
+class Rectangle extends Shape {
+    constructor (id, x, y, width, height) {
+        super(id, x, y) // 부모 생성자 호출
+        …
+    }
+    toString () {
+        return "Rectangle > " + super.toString()
+    }
+}
+class Circle extends Shape {
+    constructor (id, x, y, radius) {
+        super(id, x, y) // 부모 생성자 호출
+        …
+    }
+    toString () {
+        return "Circle > " + super.toString()
+    }
+}
+```
+```javascript
+// es5
+var Shape = function (id, x, y) {
+    …
+};
+Shape.prototype.toString = function (x, y) {
+    return "Shape(" + this.id + ")"
+};
+var Rectangle = function (id, x, y, width, height) {
+    Shape.call(this, id, x, y);
+    …
+};
+Rectangle.prototype.toString = function () {
+    return "Rectangle > " + Shape.prototype.toString.call(this);
+};
+var Circle = function (id, x, y, radius) {
+    Shape.call(this, id, x, y);
+    …
+};
+Circle.prototype.toString = function () {
+    return "Circle > " + Shape.prototype.toString.call(this);
+};
+```
 
 ## Static Members
 > Simple support for static class members.
