@@ -22,7 +22,7 @@ myArray.forEach(function (value) {
 
 ### 배열을 간단히 iterator 로 만들기
 
-myObject[Symbol.iterator]() 메소드를 추가하면 JS는 해당 객체를 어떻게 순회(loop)해야 하는지 알아냅니다.
+```myObject[Symbol.iterator]()``` 메소드를 추가하면 JS는 해당 객체를 어떻게 순회(loop)해야 하는지 알아냅니다.  
 문법이 생소할 수 있지만, 단순히 특정 객체안에 들어있는 함수를 실행한다라고 생각하면 쉽습니다.
 
 ```javascript
