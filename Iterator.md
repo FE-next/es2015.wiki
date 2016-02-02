@@ -1,0 +1,66 @@
+
+### 배열을 루프로 순회하기 위해 어떤 방법을 사용하나요?
+
+```javascript
+for (var index = 0; index < myArray.length; index++) {
+  console.log(myArray[index]);
+}
+```
+
+### ES5에서는? forEach!!
+```javascript
+myArray.forEach(function (value) {
+  console.log(value);
+});
+```
+
+### forEach의 단점?
+- break나 return으로 벗어날수가 없습니다. (끝까지 뱅뱅뱅)
+
+### 그렇다면, for-in은?
+- 안티 패턴입니다. 배열 말고도 확장 속성들을 접근할 수 있기 때문.
+
+### 배열을 간단히 iterator 로 만들기
+
+myObject[Symbol.iterator]() 메소드를 추가하면 JS는 해당 객체를 어떻게 순회(loop)해야 하는지 알아냅니다.
+문법이 생소할 수 있지만, 단순히 특정 객체안에 들어있는 함수를 실행한다라고 생각하면 쉽습니다.
+
+```javascript
+var iter = myObject.Iterator(); // will return iterator
+```
+
+iterator가 되는 녀석이 있고, 되지 않는 녀석이 있습니다.
+```javascript
+// 가능
+new Map()[Symbol.iterator]()
+new Set()[Symbol.iterator]()
+[][Symbol.iterator]()
+
+// 불가능
+{}[Symbol.iterator]()
+new WeakMap()[Symbol.iterator]()
+```
+
+// 불가능
+{}[Symbol.iterator]()
+
+
+```javascript
+var nums = [1,2,3];
+var iter = nums[Symbol.iterator]();
+console.log(iter.next());
+```
+
+### for-of
+이미 이터레이터가 내재가 되어 있습니다. 조금 더 간편한거 같습니다.
+
+```javascript
+var nums = [1,2,3];
+for (let n of nums){
+   console.log(n);
+}
+```
+
+
+- 코드를 작성하다보면 반복적으로 어떤 일을 수행해야 될 일이 많습니다.
+- 그때 잘 활용하면 매우 좋을꺼 같네요.
