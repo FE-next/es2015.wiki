@@ -25,6 +25,10 @@
 - [Generators](https://github.com/FE-next/es2015/wiki/Generator)
 - [Symbol Type](https://github.com/FE-next/es2015/wiki/Symbol-Type)
 
+### 5주차 (16/02/02)
+- [Map/Set & WeakMap/WeakSet](https://github.com/FE-next/es2015/wiki/Map-Set-&-WeakMap-WeakSet)
+- [Iterator](https://github.com/FE-next/es2015/wiki/Iterator)
+- [Classes](https://github.com/FE-next/es2015/wiki/Classes)
 
 ## References
 * http://es6-features.org/
