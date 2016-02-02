@@ -162,4 +162,5 @@ map.forEach(function(value){
   console.log(value);                 // 결과 : hello
 });
 ```
-※ WeakSet도 기능이 비슷하므로 생략하겠습니다.
+※ WeakSet도 동일하게 일반 객체 타입은 추가 불가능 합니다.  
+  이외의 기능은 비슷하므로 생략하겠습니다.
