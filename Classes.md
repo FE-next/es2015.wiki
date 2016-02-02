@@ -117,14 +117,14 @@ Circle.prototype.constructor = Circle;
 
 함수 객체 표현으로부터 extending을 이용한 믹스인-스타일의 상속을 지원
 
-[주의: 물론, 일반적인 집약 관계 함수는 다음 (https://github.com/rse/aggregation) 과 같은 라이브러리를 통해 지원됨]
+[참고: 물론, 일반적인 집약 관계 함수는 다음 (https://github.com/rse/aggregation) 과 같은 라이브러리를 통해 지원됨]
 
 > Association의 두 가지 
 
-> 1. aggregation 집약 관계 (예를 들자면 컴퓨터의 부품과의 관계로써 컴퓨터의 부품중에 마우스가 없어도 
+> 1. aggregation **집약 관계** (예를 들자면 컴퓨터의 부품과의 관계로써 컴퓨터의 부품중에 마우스가 없어도 
 컴퓨터라고 말할수 있습니다.)
 
-> 2. Compositon 포함 관계 (예를 들면 사람의 몸으로 볼때 , 팔 ,다리, 머리 등 머하나가 없으면 안되는 경우 강한 관계를 말합니다.) 
+> 2. compositon **포함 관계** (예를 들면 사람의 몸으로 볼때 , 팔 ,다리, 머리 등 머하나가 없으면 안되는 경우 강한 관계를 말합니다.) 
 
 ```javascript
 var aggregation = (baseClass, ...mixins) => {
@@ -268,16 +268,54 @@ Circle.prototype.toString = function () {
 
 
 ## Static Members
-> Simple support for static class members.
 
+static 키워드는 클래스의 정적(static) 메소드를 정의함
 
+정적 메소드는 클래스의 인스턴스화(instantiating) 없이 불리며, 클래스가 인스턴스화 되었다면 부를 수 없음!
 
+(error: r.defaultRectangle is not a function)
 
+정적 메소드는 어플리케이션(application)을 위한 유틸리티(utility) 함수를 생성하는데 주로 사용된다.
 
+```javascript
+// es6
+class Rectangle extends Shape {
+    …
+    static defaultRectangle () {
+        return new Rectangle("default", 0, 0, 100, 100)
+    }
+}
+class Circle extends Shape {
+    …
+    static defaultCircle () {
+        return new Circle("default", 0, 0, 100)
+    }
+}
+var defRectangle = Rectangle.defaultRectangle()
+var defCircle    = Circle.defaultCircle()
+```
 
-> **참고** 객체 리터럴의 super.prop 
+```javascript
+// es5
+var Rectangle = function (id, x, y, width, height) {
+    …
+};
+Rectangle.defaultRectangle = function () {
+    return new Rectangle("default", 0, 0, 100, 100);
+};
+var Circle = function (id, x, y, width, height) {
+    …
+};
+Circle.defaultCircle = function () {
+    return new Circle("default", 0, 0, 100);
+};
+var defRectangle = Rectangle.defaultRectangle();
+var defCircle    = Circle.defaultCircle();
+```
+
+> **참고** 객체 리터럴의 super.prop 사용하기
 > 
-> 객체 리터럴로 아래와 같이 메소드를 선언한 경우, Object.setPrototypeOf()를 이용하면
+> 객체 리터럴로 아래와 같이 메소드를 선언한 경우, Object.setPrototypeOf()를 이용하면,
 >
 > super.부모 클래스의 메소드()처럼 사용 가능
 
@@ -308,4 +346,63 @@ Circle.prototype.toString = function () {
 
 
 ## Getter/Setter
-> Getter/Setter also directly within classes (and not just within object initializers, as it is possible since ECMAScript 5.1).
+
+클래스에도 Getter / Setter 포함되었음 (es5에서 오브젝트에 대한 getter/setter 추가)
+
+**get/set** 키워드를 사용하여 객체의 프로퍼티를 function에 바인드 시키고, 그 속성이 조회될 때, 사용하게 됨
+
+
+```javascript
+// es6
+class Rectangle {
+    constructor (width, height) {
+        this._width  = width
+        this._height = height
+    }
+    set width  (width)  { this._width = width               }
+    get width  ()       { return this._width                }
+    set height (height) { this._height = height             }
+    get height ()       { return this._height               }
+    get area   ()       { return this._width * this._height }
+}
+var r = new Rectangle(50, 20)
+r.area === 1000
+```
+```javascript
+// es5
+var Rectangle = function (width, height) {
+    this._width  = width;
+    this._height = height;
+};
+Rectangle.prototype = {
+    set width  (width)  { this._width = width;               },
+    get width  ()       { return this._width;                },
+    set height (height) { this._height = height;             },
+    get height ()       { return this._height;               },
+    get area   ()       { return this._width * this._height; }
+};
+var r = new Rectangle(50, 20);
+r.area === 1000;
+```
+
+객체의 defineProperty 메소드를 이용하여 이미 존재하는 객체의 getter정의하기!
+
+클래스는 하나의 Object임으로, 내부적으로 아래와 같이 동작
+
+> **Object.defineProperty() 메소드** 는 
+>
+> 객체에 새로운 프로퍼티를 정의하거나, 객체의 프로퍼티를 수정하고, 그 객체를 반환받음
+
+```javascript
+var o = { a:0 }
+Object.defineProperty(o, "b", { get: function () { return this.a + 1; } });
+console.log(o.b) // Runs the getter, which yields a + 1 (which is 1)
+```
+
+
+> [참고]
+> 
+> * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Object_initializer
+>
+> * https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/defineProperty
+>
