@@ -28,6 +28,13 @@ myArray.forEach(function (value) {
 ```myObject[Symbol.iterator]()``` 메소드를 추가하면 JS는 해당 객체를 어떻게 순회(loop)해야 하는지 알아냅니다.  
 문법이 생소할 수 있지만, 단순히 특정 객체안에 들어있는 함수를 실행한다라고 생각하면 쉽습니다.
 
+### 문법이 이상한데요?
+[Symbol.iterator] 이 구문은 어떤 뜻일까요?  
+이 구문에서 중요한 것은 메소드의 이름입니다. 표준화 위원회가 이 메소드를 .iterator() 메소드라고 명명해도 좋았을 것입니다.  
+하지만 기존에 작성된 코드의 어떤 객체가 이미 .iterator()라는 메소드를 갖고 있다면 문제가 무척 복잡해집니다.  
+그래서 표준화 위원회는 평범한 문자열로 메소드 이름을 정하는 대신 symbol을 사용하기로 결정했습니다.  
+
+
 ```javascript
 var iter = myObject.Iterator(); // will return iterator
 ```
