@@ -35,15 +35,25 @@ iterator가 되는 녀석이 있고, 되지 않는 녀석이 있습니다.
 new Map()[Symbol.iterator]()
 new Set()[Symbol.iterator]()
 [][Symbol.iterator]()
+```
 
+
+for-of는 일반 object가 되지 않습니다.
+속성을 순회하고 싶다면, Object.keys 메서드를 사용합니다.
+```javascript
 // 불가능
 {}[Symbol.iterator]()
 new WeakMap()[Symbol.iterator]()
-```
-
 // 불가능
 {}[Symbol.iterator]()
 
+
+// 객체 순회
+// 객체의 모든 속성을 콘솔에 출력합니다
+for (var key of Object.keys(someObject)) {
+  console.log(key + ": " + someObject[key]);
+}
+```
 
 ```javascript
 var nums = [1,2,3];
@@ -55,10 +65,37 @@ console.log(iter.next());
 이미 이터레이터가 내재가 되어 있습니다. 조금 더 간편한거 같습니다.
 
 ```javascript
-var nums = [1,2,3];
-for (let n of nums){
-   console.log(n);
+// AS-IS
+var map = new Map();
+
+map.set(0, '123');
+map.set(2, '123');
+map.set(3, '123');
+
+var itr = map[Symbol.iterator]();
+
+while(1){
+    var result = itr.next();
+    console.log(result.value);
+    if(result.done === true){
+       break;
+    }
 }
+
+
+// TO-BE
+
+var map = new Map();
+
+map.set(0, '123');
+map.set(2, '123');
+map.set(3, '123');
+
+for(var n of map){
+  console.log(n);
+}
+
+
 ```
 
 
