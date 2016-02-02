@@ -1,6 +1,5 @@
 # Classes
 > [참고]
-> 
 > - http://es6-features.org/
 > - https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Classes
 > - http://www.2ality.com/2015/02/es6-classes-final.html
