@@ -34,3 +34,4 @@
 * http://es6-features.org/
 * http://hacks.mozilla.or.kr/category/es6-in-depth/
 * https://babeljs.io/
+* http://kangax.github.io/compat-table/es6/
