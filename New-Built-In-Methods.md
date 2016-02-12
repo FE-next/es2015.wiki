@@ -1,20 +1,27 @@
 # New Built-In Methods
 
-## Object Property Assignment
+## Object
 
-## Array Element Finding
+### Object Property Assignment
 
-## String Repeating
+## Array
 
-## String Searching
+### Array Element Finding
 
-## Number Type Checking
 
-## Number Safety Checking
+## String
+### String Repeating
+### String Searching
 
-## Number Comparison
 
-## Number Truncation
+## Number
+### Number Type Checking
 
-## Number Sign Determination
+### Number Safety Checking
+
+### Number Comparison
+
+### Number Truncation
+
+### Number Sign Determination
 
