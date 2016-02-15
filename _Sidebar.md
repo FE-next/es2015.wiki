@@ -14,4 +14,5 @@
 - [Map/Set & WeakMap/WeakSet](https://github.com/FE-next/es2015/wiki/Map-Set-&-WeakMap-WeakSet)
 - [Iterator](https://github.com/FE-next/es2015/wiki/Iterator)
 - [Classes](https://github.com/FE-next/es2015/wiki/Classes)
-- [New Built In Methods](https://github.com/FE-next/es2015/wiki/New-Built-In-Methods)
+- [New Built In Methods_1](https://github.com/FE-next/es2015/wiki/New-Built-In-Methods_1)
+- [New Built In Methods_2](https://github.com/FE-next/es2015/wiki/New-Built-In-Methods_2)
