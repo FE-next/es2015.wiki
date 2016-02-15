@@ -35,7 +35,9 @@ Programming에는 level이 존재한다.
 #### 예제
  
 * Introspection  
-  ```javascript  Object.key();```
+  ```javascript  
+  Object.key();
+  ```
 
 * self-modification
   ```javascript  
@@ -55,9 +57,35 @@ Programming에는 level이 존재한다.
     { prop: 'abc' }
   ```
 
-* Intercession
+* Intercession  
   ES5에서 지원해 주지 않는다. 그래서 ES6에 Proxy를 추가
+  
+  
+### Overview Proxy  
+  Proxy는 operation들을 custom implementation을 제공할수 있도록 허용하는 클래스이다.
+  * handler : Intercept나 trap과 같은 행동을 한다.
+  * target : handler에서 더이상 가로챌 operation이 없다면 target에 있는 operation을 찾아서 수행한다.  
 
-
-
+  ```javascript   
+    let target = {foo:'foo'};
+    let handler = {
+        get(target, propKey, receiver) {
+            console.log('get ' + propKey);
+            return 123;
+        }
+    };
+    let proxy = new Proxy(target, handler);
+  ```  
+  handler 예제  
+  ```javascipt  
+  > proxy.foo
+  get foo
+  123
+  ```  
+  handler에서 가로챌 operation이 없다면  
+  ```javascript  
+  > proxy.bar = 'abc';
+  > target bar;
+  'abc'
+  ```
 
