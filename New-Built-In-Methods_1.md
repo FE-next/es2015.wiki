@@ -11,10 +11,6 @@
 ## Array
 ES2015 에서 새롭게 추가된 array 메소드들.
 
-> * http://www.2ality.com/2014/05/es6-array-methods.html
-> * https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array#명세
-> * https://ponyfoo.com/articles/es6-array-extensions-in-depth
-
 ### Array Element Finding
 배열 안의 요소를 찾는 새로운 메소드들 `find`, `findIndex` 이 추가되었다.  
 
@@ -59,6 +55,11 @@ arr.findIndex(x => x > 3);       // 2
 // 배열에 없는 인덱스를 찾을 때 -1 반환 
 arr.find(x => x > 10);           // -1
 ```  
+
+#### 참고
+  * http://www.2ality.com/2014/05/es6-array-methods.html
+  * https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array#명세
+  * https://ponyfoo.com/articles/es6-array-extensions-in-depth
 
 
 ## String
