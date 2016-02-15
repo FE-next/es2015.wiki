@@ -30,6 +30,11 @@
 - [Iterator](https://github.com/FE-next/es2015/wiki/Iterator)
 - [Classes](https://github.com/FE-next/es2015/wiki/Classes)
 
+### 6주차 (16/02/16)
+- New Build In Methods
+- Meta-Programming
+- Promises
+
 ## References
 * http://es6-features.org/
 * http://hacks.mozilla.or.kr/category/es6-in-depth/
