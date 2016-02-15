@@ -355,4 +355,16 @@ docCookies.setItem("my_cookie1", "Changed value");
 console.log(docCookies.my_cookie1);  
 ```  
 
-  ** ES5에서 Proxy와 같은 역할을 해줄수 없기 때문에, 현재로는 제공해 주고 있지 않다. **
+**ES5에서 Proxy와 같은 역할을 해줄수 없기 때문에, 현재로는 제공해 주고 있지 않다.**
+
+
+### Overview Reflection  
+  하는일은 Proxy와 같다. 하지만 Reflection은 function object가 아니기때문에 new 키워드를 사용할 수 없다.  
+  Math와 같이 static하게 정의되어 있다. 
+
+  ```javascript  
+let obj = { a: 1 }
+Object.defineProperty(obj, "b", { value: 2 })
+obj[Symbol("c")] = 3
+Reflect.ownKeys(obj) // [ "a", "b", Symbol(c) ]
+```  
