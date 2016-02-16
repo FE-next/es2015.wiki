@@ -358,7 +358,8 @@ docCookies.setItem("my_cookie1", "Changed value");
 console.log(docCookies.my_cookie1);  
   ```  
 
-**ES5에서 Proxy와 같은 역할을 해줄수 없기 때문에, 현재로는 제공해 주고 있지 않다.**
+**Babeljs는 ES5에서 Proxy와 같은 역할을 해줄수 없기 때문에, 현재로는 제공해 주고 있지 않다.**
+**http://babeljs.io/docs/learn-es2015/#proxies**
 
 
 ### Overview Reflection  
