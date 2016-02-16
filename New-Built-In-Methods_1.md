@@ -1,6 +1,77 @@
 # New Built-In Methods
 
 ## Object
+ES2015 에서 새롭게 추가된 Object 메소드들.
+
+### [assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign)
+하나 이상의 소스 객체로부터 열거된 속성값들을 복사하여 대상 객체에 반환한다.
+
+* **오브젝트 복제** (Cloning an object)
+```javascript
+var obj = { a: 1 };
+var copy = Object.assign({}, obj);
+console.log(copy);                      // { a: 1 }
+
+
+var o1 = { a: 1 };
+var o2 = { b: 2 };
+var o3 = { c: 3 };
+
+var obj = Object.assign(o1, o2, o3);
+console.log(obj); // { a: 1, b: 2, c: 3 }
+console.log(o1);  // { a: 1, b: 2, c: 3 }, target object itself is changed.
+```
+
+* **오브젝트 병합** (Merging objects)
+```javascript
+var o1 = { a: 1 };
+var o2 = { b: 2 };
+var o3 = { c: 3 };
+
+var obj = Object.assign(o1, o2, o3);
+console.log(obj); // { a: 1, b: 2, c: 3 }
+console.log(o1);  // { a: 1, b: 2, c: 3 }, target object itself is changed.
+```
+
+* **심볼 속성 복사** (Copying symbol-typed properties)
+
+* **상속 속성과 비열거 속성은 복사할 수 없음** (Inherit properties and non-enumerable properties cannot be copied)
+```javascript
+var obj = Object.create({ foo: 1 }, { // foo is an inherit property.
+  bar: {
+    value: 2
+  },
+  baz: {
+    value: 3,
+    enumerable: true
+  }
+});
+
+var copy = Object.assign({}, obj);
+console.log(copy); // { baz: 3 }
+```
+
+* **원시값은 오브젝트로 감싸서 반환** (Primitives will be wrapped to objects)
+```javascript
+var v1 = '123';
+var v2 = true;
+var v3 = 10;
+var v4 = Symbol('foo')
+
+var obj = Object.assign({}, v1, null, v2, undefined, v3, v4); 
+// Primitives will be wrapped, null and undefined will be ignored.
+// Note, only string wrappers can have own enumerable properties.
+console.log(obj); // { "0": "1", "1": "2", "2": "3" }
+```
+
+* **예외가 있으면 복사되지 않음** (Exceptions will interrupt the ongoing copying task)
+
+* **접근자 복사** (Copying accessors)
+
+> 모든 예제를 적으면 내용이 길어져서 단순한 예제만 포함함. 이해를 요구하는 예제는 MDN 사이트 샘플 등을 참고해 주세요. 
+
+
+
 
   
 <br>
@@ -9,7 +80,7 @@
 ES2015 에서 새롭게 추가된 array 메소드들.
 * 배열 안의 요소 검색 : `Array.prototype.find()`, `Array.prototype.findIndex()`
 * 배열 값 채우기 : `Array.prototype.fill()`
-* 배열 만들기 : `Array.from()`
+* 배열 만들기 : `Array.from()`, `Array.of()`
 
 ### [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find)
 * 배열에서 찾고자 하는 조건에 해당하는 *첫번째로* 찾은 요소의 값을 되돌려 주고, 
@@ -53,9 +124,13 @@ ES2015 에서 새롭게 추가된 array 메소드들.
 
 
 ### [from()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from)
+* array-like 혹은 iterable object 에서 오브젝트 새로운 배열을 생성
 
 ### [of()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/of)
-
+* arguments 를 배열로 생성 
+```javascript
+Array.of(1,2,3);              // [1, 2, 3];
+```
   
 <br>
   
@@ -115,4 +190,5 @@ ES2015에서 추가된 문자열 관련 메서드들.
 "안녕".repeat({});                  // ""
 ```
   
-  
+
+## 정리 
