@@ -2,16 +2,14 @@
 
 ## Object
 
-### Object Property Assignment
-
-
   
 <br>
   
 ## Array
 ES2015 에서 새롭게 추가된 array 메소드들.
-* 배열 안의 요소 검색 : `find`, `findIndex`
-* 배열 값 채우기 : `fill`
+* 배열 안의 요소 검색 : `Array.prototype.find()`, `Array.prototype.findIndex()`
+* 배열 값 채우기 : `Array.prototype.fill()`
+* 배열 만들기 : `Array.from()`
 
 ### [find()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/find)
 * 배열에서 찾고자 하는 조건에 해당하는 *첫번째로* 찾은 요소의 값을 되돌려 주고, 
@@ -53,13 +51,18 @@ ES2015 에서 새롭게 추가된 array 메소드들.
 [].fill.call({ length: 3 }, 4);     // {0: 4, 1: 4, 2: 4, length: 3}
 ```
 
+
+### [from()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/from)
+
+### [of()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/of)
+
   
 <br>
   
 ## String
 ES2015에서 추가된 문자열 관련 메서드들.
-* 문자열 검색 : `startsWith`, `endsEnd`, `includes` 
-* 문자열 반복 : `repeat`
+* 문자열 검색 : `String.prototype.startsWith()`, `String.prototype.endsEnd()`, `String.prototype.includes()` 
+* 문자열 반복 : `String.prototype.repeat()`
 
 ### [startsWith()](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith), [endsWith()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/endsWith)
 * 문자열의 시작점, 끝점에서 검색 문자열의 존재 여부 확인한다.
