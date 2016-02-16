@@ -2,9 +2,9 @@
 
 ## Overview
 Programming에는 level이 존재한다.  
-* Base level (Application level)  
+* **Base level (Application level)**  
    User Input을 처리하느 코드
-* Meta level  
+* **Meta level**  
    Base Level을 처리하는 코드
 
 
@@ -25,21 +25,21 @@ Programming에는 level이 존재한다.
 
 ### Meta Programming의 종류
   
-* Introspection  
+* **Introspection**  
     Program structure를 read-only로 access를 할 수 있다.
-* Self-modification  
+* **Self-modification**  
     Program structure 변경이 가능
-* Intercession   
+* **Intercession**   
     Operations의 semantics를 재정의 가능
 
 #### 예제
  
-* Introspection  
+* **Introspection**  
   ```javascript  
   Object.key();
   ```
 
-* self-modification
+* **self-modification**  
   ```javascript  
     function moveProperty(source, propertyName, target) {
           target[propertyName] = source[propertyName];
@@ -57,7 +57,7 @@ Programming에는 level이 존재한다.
     { prop: 'abc' }
   ```
 
-* Intercession  
+* **Intercession**  
   ES5에서 지원해 주지 않는다. 그래서 ES6에 Proxy를 추가
   
   
@@ -67,19 +67,19 @@ Programming에는 level이 존재한다.
 
 #### 용어  
 
-  * handler : trap이 포함되어 있는 placeholder객체
-  * traps : property에 접근할 수 있도록 제공하는 메소드, OS에서 가져온 개념
-  * target : 가로챌려는 대상 Object
+  * **handler** : trap이 포함되어 있는 placeholder객체
+  * **traps** : property에 접근할 수 있도록 제공하는 메소드, OS에서 가져온 개념
+  * **target** : 가로챌려는 대상 Object
 
 #### Syntax  
   ```javascript  
   var proxy = new Proxy(target, handler);  
   ```  
-  * target : 위와 동일  
-  * handler : operation이 수행될때(run-time), proxy의 의해 function들이 어떻게 변경 되어야 하는것이 명세화 되어있는 Object  
+  * **target** : 위와 동일  
+  * **handler** : operation이 수행될때(run-time), proxy의 의해 function들이 어떻게 변경 되어야 하는것이 명세화 되어있는 Object  
    
 #### Example  
-  * Basic example  
+  * **Basic example**  
   ```javascript  
 var handler = {  
     get: function(target, name){  
@@ -96,7 +96,7 @@ console.log('c' in p, p.c); // false, 37
 ```  
 
 
-  * No-op forwarding proxy  
+  * **No-op forwarding proxy**  
     ```javascript   
 var target = {};  
 var p = new Proxy(target, {});  
@@ -106,7 +106,7 @@ p.a = 37; // operation forwarded to the target
 console.log(target.a); // 37. The operation has been properly forwarded  
 ```  
 
- * Validation  
+ * **Validation**  
   ```javascript  
 let validator = {
   set: function(obj, prop, value) {
@@ -132,7 +132,7 @@ person.age = 'young'; // Throws an exception
 person.age = 300; // Throws an exception  
 ```  
   
-* Extending constructor  
+* **Extending constructor**  
 ```javascript  
 function extend(sup,base) {
   var descriptor = Object.getOwnPropertyDescriptor(
@@ -172,7 +172,7 @@ console.log(Peter.name); // "Peter"
 console.log(Peter.age);  // 13
 ```  
 
-* Manipulating Dom nodes  
+* **Manipulating Dom nodes**  
 ```javascript  
 let view = new Proxy({
   selected: null
@@ -203,7 +203,7 @@ console.log(i1.getAttribute('aria-selected')); // 'false'
 console.log(i2.getAttribute('aria-selected')); // 'true'
 ```  
 
-* Value correction and an extra property  
+* **Value correction and an extra property**  
 ```javascript  
 let products = new Proxy({
   browsers: ['Internet Explorer', 'Netscape']
@@ -244,7 +244,7 @@ console.log(products.browsers); // ['Firefox', 'Chrome']
 console.log(products.latestBrowser); // 'Chrome'  
 ```  
   
-* Finding an array item object by its property  
+* **Finding an array item object by its property**  
 ```javascript  
 let products = new Proxy([
   { name: 'Firefox', type: 'browser' },
@@ -303,7 +303,7 @@ console.log(products.types); // ['browser', 'mailer']
 console.log(products.number); // 3  
 ```  
   
-* A complete traps list example  
+* **A complete traps list example**  
 ```javascript  
 /*
   var docCookies = ... get the "docCookies" object here:  
