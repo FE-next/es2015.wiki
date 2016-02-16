@@ -3,7 +3,8 @@
 ## Overview
 Programming에는 level이 존재한다.  
 * **Base level (Application level)**  
-   User Input을 처리하느 코드  
+   User Input을 처리하느 코드    
+
 * **Meta level**  
    Base Level을 처리하는 코드
 
@@ -27,8 +28,10 @@ Programming에는 level이 존재한다.
   
 * **Introspection**  
     Program structure를 read-only로 access를 할 수 있다.  
+
 * **Self-modification**  
     Program structure 변경이 가능  
+
 * **Intercession**   
     Operations의 semantics를 재정의 가능  
 
