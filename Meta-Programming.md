@@ -62,7 +62,7 @@ Programming에는 level이 존재한다.
   
   
 ### Overview Proxy  
-  Proxy는 operation들을 custom implementation을 제공할수 있도록 허용하는 클래스이다.  
+  Proxy는 operation들을 가로채서 custom implementation을 제공할수 있도록 허용하는 클래스이다.  
 
 
 #### 용어  
