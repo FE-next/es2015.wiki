@@ -136,7 +136,7 @@ console.log(target.a); // 37. The operation has been properly forwarded
   ```  
   
 * **Extending constructor**  
-```javascript  
+  ```javascript  
 function extend(sup,base) {
   var descriptor = Object.getOwnPropertyDescriptor(
     base.prototype,"constructor"
@@ -173,10 +173,10 @@ var Peter = new Boy("Peter", 13);
 console.log(Peter.sex);  // "M"
 console.log(Peter.name); // "Peter"
 console.log(Peter.age);  // 13
-```  
+  ```  
 
 * **Manipulating Dom nodes**  
-```javascript  
+  ```javascript  
 let view = new Proxy({
   selected: null
 },
@@ -204,10 +204,10 @@ console.log(i1.getAttribute('aria-selected')); // 'true'
 let i2 = view.selected = document.getElementById('item-2');
 console.log(i1.getAttribute('aria-selected')); // 'false'
 console.log(i2.getAttribute('aria-selected')); // 'true'
-```  
+  ```  
 
 * **Value correction and an extra property**  
-```javascript  
+  ```javascript  
 let products = new Proxy({
   browsers: ['Internet Explorer', 'Netscape']
 },
@@ -245,10 +245,10 @@ console.log(products.browsers); // ['Firefox'] <- no problem, the value is an ar
 products.latestBrowser = 'Chrome';
 console.log(products.browsers); // ['Firefox', 'Chrome']
 console.log(products.latestBrowser); // 'Chrome'  
-```  
+  ```  
   
 * **Finding an array item object by its property**  
-```javascript  
+  ```javascript  
 let products = new Proxy([
   { name: 'Firefox', type: 'browser' },
   { name: 'SeaMonkey', type: 'browser' },
@@ -304,10 +304,10 @@ console.log(products['Chrome']); // undefined
 console.log(products.browser); // [{ name: 'Firefox', type: 'browser' }, { name: 'SeaMonkey', type: 'browser' }]
 console.log(products.types); // ['browser', 'mailer']
 console.log(products.number); // 3  
-```  
+  ```  
   
 * **A complete traps list example**  
-```javascript  
+  ```javascript  
 /*
   var docCookies = ... get the "docCookies" object here:  
   https://developer.mozilla.org/en-US/docs/DOM/document.cookie#A_little_framework.3A_a_complete_cookies_reader.2Fwriter_with_full_unicode_support
@@ -356,7 +356,7 @@ console.log(docCookies.getItem("my_cookie1"));
 
 docCookies.setItem("my_cookie1", "Changed value");
 console.log(docCookies.my_cookie1);  
-```  
+  ```  
 
 **ES5에서 Proxy와 같은 역할을 해줄수 없기 때문에, 현재로는 제공해 주고 있지 않다.**
 
@@ -370,4 +370,4 @@ let obj = { a: 1 }
 Object.defineProperty(obj, "b", { value: 2 })
 obj[Symbol("c")] = 3
 Reflect.ownKeys(obj) // [ "a", "b", Symbol(c) ]
-```  
+  ```  
