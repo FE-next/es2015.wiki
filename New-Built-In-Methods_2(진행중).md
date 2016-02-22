@@ -42,70 +42,94 @@ Number.isSafeInteger(Math.pow(2, 53) - 1);  // true
 
 **Number.EPSILON**     
 JavaScript로 나타낼 수 있는 가장 작은 수   
-약 2.2204460492503130808472633361816E-16
+```javasciprt
+Number.EPSILON    //2.220446049250313e-16
+```
 
 **Number.MAX_SAFE_INTEGER**  
 JavaScript로 안전하게 나타낼 수 있는 가장 큰 수  
-9007199254740991
+```javasciprt
+Number.EPSILON    //9007199254740991
+```
 
 **Number.MAX_VALUE**  
 JavaScript로 나타낼 수 있는 가장 큰 수  
-약 1.79E+308
-
+```javasciprt
+Number.EPSILON    //1.79E+308
+```
 **Number.MIN_SAFE_INTEGER**  
 JavaScript로 안전하게 나타낼 수 있는 가장 작은 수  
-−9007199254740991
+```javasciprt
+Number.MIN_SAFE_INTEGER    //−9007199254740991
+```
 
 **Number.MIN_VALUE**  
 JavaScript로 나타낼 수 있는 0에 가장 가까운 수  
-약 5.00E-324
+```javasciprt
+Number.MIN_VALUE    //5.00E-324
+```
 
 **Number.NaN**  
 숫자가 아닌 값  
+```javasciprt
+Number.NaN    //NaN
+```
 
 **Number.NEGATIVE_INFINITY**  
 JavaScript로 나타낼 수 있는 가장 큰 음수보다 작은 값  
+```javasciprt
+Number.NEGATIVE_INFINITY    //-Infinity
+```
 
 **Number.POSITIVE_INFINITY**  
 JavaScript로 나타낼 수 있는 가장 큰 양수보다 큰은 값  
+```javasciprt
+Number.POSITIVE_INFINITY    //Infinity
+```
 
 
 ### Number Truncation
+정수를 반환하는 함수  
+양수, 음수와 관계없이 소수점을 버림한 값을 반환한다.  
+매개변수는 숫자형태로 반환하여 실행한다.   
 
 ```javascript
 //es6
-console.log(Math.trunc(42.7)) // 42
-console.log(Math.trunc( 0.1)) // 0
-console.log(Math.trunc(-0.1)) // -0
+Math.trunc(42.7) // 42
+Math.trunc( 0.1) // 0
+Math.trunc(-0.1) // -0
+Math.trunc('-1.123'); // -1
+Math.trunc(NaN);      // NaN
 
 //es5
 function mathTrunc (x) {
     return (x < 0 ? Math.ceil(x) : Math.floor(x));
 }
-console.log(mathTrunc(42.7)) // 42
-console.log(mathTrunc( 0.1)) // 0
-console.log(mathTrunc(-0.1)) // -0
 ```
 
 ### Number Sign Determination
 
+전달받은 매개변수의 수가 어느 종류에 속하는지 판단
+> return values, 1, -1, 0, -0, NaN  
+
 ```javascript
 //es6
-console.log(Math.sign(7))   // 1
-console.log(Math.sign(0))   // 0
-console.log(Math.sign(-0))  // -0
-console.log(Math.sign(-7))  // -1
-console.log(Math.sign(NaN)) // NaN
+Math.sign(7)  // 1
+Math.sign(0)   // 0
+Math.sign(-0) // -0
+Math.sign(-7)  // -1
+Math.sign(NaN) // NaN
 
 //es5
 function mathSign (x) {
     return ((x === 0 || isNaN(x)) ? x : (x > 0 ? 1 : -1));
 }
-console.log(mathSign(7))   // 1
-console.log(mathSign(0))   // 0
-console.log(mathSign(-0))  // -0
-console.log(mathSign(-7))  // -1
-console.log(mathSign(NaN)) // NaN
 ```
 
-## 정리 
+## Tip
+Math, Number의 정의된 상수나 함수를 사용하기 위해 변수로 할당하지 않아도 static property값으로 접근가능하다.  
+단순히 비교하거나 값을 사용하기 위해 new Number, new Math를 할 필요는 없다.  
+
+## 참고
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc  
+https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Math/sign
