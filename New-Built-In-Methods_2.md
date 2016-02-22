@@ -31,7 +31,7 @@ Number.isFinite(123) === true
 Number.MIN_SAFE_INTEGER = -9007199254740991 //-(2의 53승 -1)
 
 MAX_SAFE_INTEGER값과 MIN_SAFE_INTEGER값 사이의 안전한 값인지 확인  
-[배정 밀도 부동 소수점 형식 번호](https://en.wikipedia.org/wiki/Double-precision_floating-point_format) 에 지정된 [IEEE 754 ](https://en.wikipedia.org/wiki/IEEE_floating_point)만 안전하게 숫자를 나타낼 수 있다.  
+javascript는 [배정 밀도 부동 소수점 형식 번호](https://en.wikipedia.org/wiki/Double-precision_floating-point_format) 에 지정된 [IEEE 754 ](https://en.wikipedia.org/wiki/IEEE_floating_point)만 안전하게 숫자를 나타낼 수 있다.  
 
 ```javascript
 Number.isSafeInteger(Math.pow(2, 53));      // false
