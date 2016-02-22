@@ -109,8 +109,8 @@ function mathTrunc (x) {
 
 ### Number Sign Determination
 
-전달받은 매개변수의 수가 어느 종류에 속하는지 판단
-> return values, 1, -1, 0, -0, NaN  
+전달받은 매개변수가 어느 종류 숫자에 속하는지 판단
+> return values - 1, -1, 0, -0, NaN  
 
 ```javascript
 //es6
