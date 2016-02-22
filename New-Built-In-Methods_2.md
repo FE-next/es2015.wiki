@@ -128,7 +128,7 @@ function mathSign (x) {
 
 ## Tip
 Math, Number의 정의된 상수나 함수를 사용하기 위해 변수로 할당하지 않아도 static property값으로 접근가능하다.  
-단순히 비교하거나 값을 사용하기 위해 new Number, new Math를 할 필요는 없다.  
+단순히 비교하거나 값을 사용하기 위해 new Number, new Math를 선언할 필요는 없다.  
 
 ## 참고
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/trunc  
