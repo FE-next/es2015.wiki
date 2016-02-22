@@ -39,6 +39,8 @@ Number.isSafeInteger(Math.pow(2, 53) - 1);  // true
 ```
 
 ### Number Comparison
+숫자형에 정의된 property 상수  
+계산, 정의, 변경할 수 없다.  
 
 **Number.EPSILON**     
 JavaScript로 나타낼 수 있는 가장 작은 수   
