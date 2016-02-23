@@ -107,6 +107,7 @@ ES2015 에서 새롭게 추가된 array 메소드들.
 
 
 ### [fill()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill)
+> arr.fill(value[, start = 0[, end = this.length]])  
 * 배열의 값을 고정 값(static value)으로 채운다.
 ```javascript
 [1,2,3,4,5].fill(0);                // [0, 0, 0, 0, 0]
