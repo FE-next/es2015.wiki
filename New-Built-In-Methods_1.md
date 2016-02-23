@@ -1,6 +1,8 @@
 # New Built-In Methods
 
 ## Object
+> Object.assign(target, ...sources)  
+
 ES2015 에서 새롭게 추가된 Object 메소드들.
 
 ### [assign](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign)
