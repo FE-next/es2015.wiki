@@ -153,7 +153,7 @@ ES2015에서 추가된 문자열 관련 메서드들.
  '안녕하세요.'.endsWith('안녕', 2);                     // true
 ```
 
-* 검색 문자열로 시작하는지, 끝나는지 여부를 확인할 때 사용하세요.
+* 검색 문자열로 **시작하는지, 끝나는지 여부**를 확인할 때 사용하세요.
 (두번째에 넣는 문자열의 검색 포지션은 옵션, 기본값은 0) 
 ```javascript
 'hello world'.startsWith('hello');              // true
@@ -167,9 +167,9 @@ ES2015에서 추가된 문자열 관련 메서드들.
   
   
 ### [includes()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes)
-* 검색하는 문자열의 존재 여부를 확인한다.
+* 검색하는 **문자열의 존재 여부**를 확인한다.
 * 대소문자를 구분한다.
-* 문자열 검색 포지션을 옵션값으로 넣을 수 있다. (`startsWith` 과 동일)
+* 문자열 검색 포지션을 옵션값으로 넣을 수 있다.
 ```javascript
 'hello world'.includes('hello');                         // true  
 'hello world'.includes('hello', 2);                      // false
