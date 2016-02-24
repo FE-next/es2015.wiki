@@ -144,7 +144,7 @@ ES2015에서 추가된 문자열 관련 메서드들.
 * 문자열 반복 : `String.prototype.repeat()`
 
 ### [startsWith()](https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith), [endsWith()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/endsWith)
-* 문자열의 시작점, 끝점에서 검색 문자열의 존재 여부 확인한다.
+* 문자열의 시작점, 끝점에서 검색 문자열로 시작하는지 확인한다.
 ```javascript
  'hello'.startsWith('ello', 1);                      // true
  'hello'.endsWith('hell', 4)                         // true
