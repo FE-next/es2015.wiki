@@ -30,10 +30,11 @@
 - [Iterator](https://github.com/FE-next/es2015/wiki/Iterator)
 - [Classes](https://github.com/FE-next/es2015/wiki/Classes)
 
-### 6주차 (16/02/16)
-- New Build In Methods
-- Meta-Programming
-- Promises
+### 6주차 (16/02/22)
+- [New Build In Methods - 1 : object, array, string](https://github.com/FE-next/es2015/wiki/New-Built-In-Methods_1)
+- [New Build In Methods - 2 : number ](https://github.com/FE-next/es2015/wiki/New-Built-In-Methods_1)
+- [Meta-Programming](https://github.com/FE-next/es2015/wiki/Meta-Programming)
+- Promises (holding)
 
 ## References
 * http://es6-features.org/
